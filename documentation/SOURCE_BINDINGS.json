@@ -1,0 +1,808 @@
+{
+  "files": {
+    "documentation/AUTHOR_CONFIRMATIONS.md": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/AUTHOR_CONFIRMATIONS.md": "15139dc156308b2137b5d83bc5f56865f344a4f077ba9cfdb903e4e25bd23305"
+        }
+      },
+      "handoff_source": "evidence/AUTHOR_CONFIRMATIONS.md",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "15139dc156308b2137b5d83bc5f56865f344a4f077ba9cfdb903e4e25bd23305"
+    },
+    "documentation/AUTHOR_DETAILS.md": {
+      "handoff_origin": null,
+      "handoff_source": "AUTHOR_DETAILS.md",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "31224b72a954e7641157eba511ea6b55082decd78b5a76e0af95384c61931a87"
+    },
+    "documentation/CLAUDE_INSTRUCTIONS.md": {
+      "handoff_origin": null,
+      "handoff_source": "CLAUDE_INSTRUCTIONS.md",
+      "kind": "portable links only",
+      "original_sha256": "6039775144454ee048006d51a0b1c2bc82ed2372e98f8fcf230bed1d66841462"
+    },
+    "documentation/REVISION_REPORT.md": {
+      "handoff_origin": {
+        "kind": "v3 revision report with portable links",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/REVISION_REPORT.md": "ad9c0f3022d2c24d78c64ecc4487b2ea867dfe38e01f18adf538f80296258ea7"
+        }
+      },
+      "handoff_source": "evidence/REVISION_REPORT_V3.md",
+      "kind": "portable links only",
+      "original_sha256": "821f5d43ac887918d2e7240cf0897039b14568e986faa2358409c14d0a245458"
+    },
+    "documentation/SOURCES.md": {
+      "handoff_origin": null,
+      "handoff_source": "manuscript/tables/SOURCES.md",
+      "kind": "portable links only",
+      "original_sha256": "9de27214930969a69c59cdff6df65f587e261560998909c9f279e24b2c3da737"
+    },
+    "documentation/TECHNICAL_AUDIT.md": {
+      "handoff_origin": {
+        "kind": "standalone aggregate summary",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/CLAUDE_REVIEW_TECHNICAL_AUDIT.md": "dc16c07ca3f45df27ce96d2298968a193a6b9a710641fd7331f506679b1f9773",
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/METHODOLOGY_CONSISTENCY_REPORT.md": "1c3f2ef3e8d9466994fa03d8cf5a15a9c42b526af69d30055181615f1e446ca7"
+        }
+      },
+      "handoff_source": "evidence/TECHNICAL_AUDIT.md",
+      "kind": "portable links only",
+      "original_sha256": "556d2f056dfe317d38de23bc2270aab1abcd970b558f50cb21cbc8eb679e0e53"
+    },
+    "ethics/AI_ASSISTANCE_DISCLOSURE.md": {
+      "handoff_origin": {
+        "kind": "standalone aggregate summary",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9",
+          "data/private-independent-review/reduced-v1/final-author-approval-2026-12-08/analysis-release-approval.json": "4606d51b1bd09c6e72fbee5d02d275d353a3dfb5eaad22847a05a3e160ec6504"
+        }
+      },
+      "handoff_source": "evidence/approvals/AI_ASSISTANCE_DISCLOSURE.md",
+      "kind": "portable links only",
+      "original_sha256": "c1cee60349ae6177d92618a45be85f68b24dc521f181ea69b952cf5c5f6c77b1"
+    },
+    "ethics/FINAL_AUTHOR_APPROVAL.md": {
+      "handoff_origin": {
+        "kind": "standalone aggregate summary",
+        "source_sha256": {
+          "data/private-independent-review/reduced-v1/final-author-approval-2026-12-08/analysis-release-approval.json": "4606d51b1bd09c6e72fbee5d02d275d353a3dfb5eaad22847a05a3e160ec6504"
+        }
+      },
+      "handoff_source": "evidence/approvals/FINAL_AUTHOR_APPROVAL.md",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a038d39790801ddfd2e59117cd62dddd3e3e194f7ce8808e7f41b7b92488c11b"
+    },
+    "ethics/final-author-approval-record.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "data/private-independent-review/reduced-v1/final-author-approval-2026-12-08/analysis-release-approval.json": "4606d51b1bd09c6e72fbee5d02d275d353a3dfb5eaad22847a05a3e160ec6504"
+        }
+      },
+      "handoff_source": "evidence/approvals/final-author-approval-record.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "7a733979a5627ef5ea07276940602a9aa0a4c130cbfa8b03a98e476fc5ccf2a7"
+    },
+    "figures/FIGURE_CAPTIONS.md": {
+      "handoff_origin": {
+        "kind": "verbatim caption extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.md": "090c8017966e0c989a8fa60e5a4d59a03a1d6b0999263e5aea0567e5ffb84de6"
+        }
+      },
+      "handoff_source": "manuscript/FIGURE_CAPTIONS.md",
+      "kind": "portable links only",
+      "original_sha256": "e6bfe85eddec0bbc767c29cb71e5dd1a3409df35f591d7b4876c621a7138598e"
+    },
+    "figures/automatic-vs-semantic.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/automatic-vs-semantic.pdf": "fc4a31936d490e57a455734372f87d1f3ffa8f43d9ae7c1c20932a20e58ae706"
+        }
+      },
+      "handoff_source": "manuscript/figures/automatic-vs-semantic.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "fc4a31936d490e57a455734372f87d1f3ffa8f43d9ae7c1c20932a20e58ae706"
+    },
+    "figures/automatic-vs-semantic.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/automatic-vs-semantic.png": "01a37dcd6a3e769d4e65302669dde9ee73e5368a7a4cf0c6e87b04571f047b79"
+        }
+      },
+      "handoff_source": "manuscript/figures/automatic-vs-semantic.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "01a37dcd6a3e769d4e65302669dde9ee73e5368a7a4cf0c6e87b04571f047b79"
+    },
+    "figures/automatic-vs-semantic.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/automatic-vs-semantic.svg": "41eeddf0eb80e7ce1d8f3dd3349b7444a3f054915d7623e070c88c3d5bebcb06"
+        }
+      },
+      "handoff_source": "manuscript/figures/automatic-vs-semantic.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "41eeddf0eb80e7ce1d8f3dd3349b7444a3f054915d7623e070c88c3d5bebcb06"
+    },
+    "figures/confidence_intervals.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/confidence_intervals.pdf": "16914caaf14901f5dd494a68aa3499afa0c28ea48d4336553e4bfa34c67f01f8"
+        }
+      },
+      "handoff_source": "manuscript/figures/confidence_intervals.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "16914caaf14901f5dd494a68aa3499afa0c28ea48d4336553e4bfa34c67f01f8"
+    },
+    "figures/confidence_intervals.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/confidence_intervals.png": "16f471135fdc1a2033d6d2d6af59915510cee6df8860795c3e4f3d23dea5bf7c"
+        }
+      },
+      "handoff_source": "manuscript/figures/confidence_intervals.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "16f471135fdc1a2033d6d2d6af59915510cee6df8860795c3e4f3d23dea5bf7c"
+    },
+    "figures/confidence_intervals.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/confidence_intervals.svg": "4c9c1fd351ccf15c16ab3c08e042dfa156a9b0c415e24fcbed69e1e8c3972e52"
+        }
+      },
+      "handoff_source": "manuscript/figures/confidence_intervals.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4c9c1fd351ccf15c16ab3c08e042dfa156a9b0c415e24fcbed69e1e8c3972e52"
+    },
+    "figures/english_hausa.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/english_hausa.pdf": "a631b12ad3f5d46114581353e6b4885c6718f3ccdae3729367b7feb7950a4250"
+        }
+      },
+      "handoff_source": "manuscript/figures/english_hausa.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a631b12ad3f5d46114581353e6b4885c6718f3ccdae3729367b7feb7950a4250"
+    },
+    "figures/english_hausa.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/english_hausa.png": "fd596bb157ea63dbcc1989e136af52bab1f1726b879a9aacb0fa93f9ed332c7c"
+        }
+      },
+      "handoff_source": "manuscript/figures/english_hausa.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "fd596bb157ea63dbcc1989e136af52bab1f1726b879a9aacb0fa93f9ed332c7c"
+    },
+    "figures/english_hausa.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/english_hausa.svg": "4cd2429172c056cdb42799c3f5ecf911a8f635fd43b0672ecc3c240ba32ad783"
+        }
+      },
+      "handoff_source": "manuscript/figures/english_hausa.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4cd2429172c056cdb42799c3f5ecf911a8f635fd43b0672ecc3c240ba32ad783"
+    },
+    "figures/paired-robustness-f1.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/paired-robustness-f1.pdf": "00ec46e536ecacfe3fff32303d37dde5a6078197f079a570b80dc8036f0627e1"
+        }
+      },
+      "handoff_source": "manuscript/figures/paired-robustness-f1.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "00ec46e536ecacfe3fff32303d37dde5a6078197f079a570b80dc8036f0627e1"
+    },
+    "figures/paired-robustness-f1.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/paired-robustness-f1.png": "4648b5c19402845511c323a3f45977fd4fd3ba1249570a3931771ef5df981ff0"
+        }
+      },
+      "handoff_source": "manuscript/figures/paired-robustness-f1.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4648b5c19402845511c323a3f45977fd4fd3ba1249570a3931771ef5df981ff0"
+    },
+    "figures/paired-robustness-f1.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/paired-robustness-f1.svg": "9912cde03dbc61c7ada4cad257815fefe408bc86b48754f472ecbb96a43b77e1"
+        }
+      },
+      "handoff_source": "manuscript/figures/paired-robustness-f1.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "9912cde03dbc61c7ada4cad257815fefe408bc86b48754f472ecbb96a43b77e1"
+    },
+    "figures/posthoc-punctuation-nem.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/posthoc-punctuation-nem.pdf": "c40e2b7424d3cec2d4fa8fc13bdefa66b3b349a7aa063a16bd0a46e8a5754ceb"
+        }
+      },
+      "handoff_source": "manuscript/figures/posthoc-punctuation-nem.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "c40e2b7424d3cec2d4fa8fc13bdefa66b3b349a7aa063a16bd0a46e8a5754ceb"
+    },
+    "figures/posthoc-punctuation-nem.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/posthoc-punctuation-nem.png": "333a5b8a3a485a07ef2b7ec2015d89999f4b002158a77d04824d2c246b020f2b"
+        }
+      },
+      "handoff_source": "manuscript/figures/posthoc-punctuation-nem.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "333a5b8a3a485a07ef2b7ec2015d89999f4b002158a77d04824d2c246b020f2b"
+    },
+    "figures/posthoc-punctuation-nem.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/posthoc-punctuation-nem.svg": "dcf7e0cdc9dbc966832bd534556c947ad291de7d001521b0ac531422f9954fad"
+        }
+      },
+      "handoff_source": "manuscript/figures/posthoc-punctuation-nem.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "dcf7e0cdc9dbc966832bd534556c947ad291de7d001521b0ac531422f9954fad"
+    },
+    "figures/semantic-language-audit.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/semantic-language-audit.pdf": "c84fee2b000488df6148a58394f2c3daebe0a41a7a59498c076899bea206fd0b"
+        }
+      },
+      "handoff_source": "manuscript/figures/semantic-language-audit.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "c84fee2b000488df6148a58394f2c3daebe0a41a7a59498c076899bea206fd0b"
+    },
+    "figures/semantic-language-audit.png": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/semantic-language-audit.png": "4255abd7689599da9fe272e89123ef0170a57ea2264c333d0a1098aa9402fd18"
+        }
+      },
+      "handoff_source": "manuscript/figures/semantic-language-audit.png",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4255abd7689599da9fe272e89123ef0170a57ea2264c333d0a1098aa9402fd18"
+    },
+    "figures/semantic-language-audit.svg": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/figures/semantic-language-audit.svg": "9f9454c544e031137a0a427ddf1b22cdb8d96f2197980c35c71d5a101b23e2ee"
+        }
+      },
+      "handoff_source": "manuscript/figures/semantic-language-audit.svg",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "9f9454c544e031137a0a427ddf1b22cdb8d96f2197980c35c71d5a101b23e2ee"
+    },
+    "manuscript/abstract.txt": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/abstract.txt": "32af8a3d73b648c9df46d075dcf428af44a8fbc00b1e522450355be96c4c44a3"
+        }
+      },
+      "handoff_source": "manuscript/abstract.txt",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "32af8a3d73b648c9df46d075dcf428af44a8fbc00b1e522450355be96c4c44a3"
+    },
+    "manuscript/acl.sty": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
+        }
+      },
+      "handoff_source": "manuscript/acl.sty",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
+    },
+    "manuscript/acl_natbib.bst": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e"
+        }
+      },
+      "handoff_source": "manuscript/acl_natbib.bst",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e"
+    },
+    "manuscript/manuscript.md": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.md": "090c8017966e0c989a8fa60e5a4d59a03a1d6b0999263e5aea0567e5ffb84de6"
+        }
+      },
+      "handoff_source": "manuscript/manuscript.md",
+      "kind": "portable links only",
+      "original_sha256": "090c8017966e0c989a8fa60e5a4d59a03a1d6b0999263e5aea0567e5ffb84de6"
+    },
+    "manuscript/manuscript.pdf": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.pdf": "4ee5a92bd26b1ec48ac01d1d2cac1fb36843ec83402b1b5b7af3785211f36f96"
+        }
+      },
+      "handoff_source": "manuscript/manuscript.pdf",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4ee5a92bd26b1ec48ac01d1d2cac1fb36843ec83402b1b5b7af3785211f36f96"
+    },
+    "manuscript/manuscript.tex": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/manuscript.tex",
+      "kind": "portable links only",
+      "original_sha256": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+    },
+    "manuscript/references.bib": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/references.bib": "a985d3526ddb99536036a8418feaa45008611e2766bb5ec303bd200c2e1b4086"
+        }
+      },
+      "handoff_source": "manuscript/references.bib",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a985d3526ddb99536036a8418feaa45008611e2766bb5ec303bd200c2e1b4086"
+    },
+    "manuscript/submission-metadata.json": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/submission-metadata.json": "a7a75e03867aba36f99d6ce04f2eecde3f7b37b9f80ce4711c036733d18ec4f4"
+        }
+      },
+      "handoff_source": "manuscript/submission-metadata.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a7a75e03867aba36f99d6ce04f2eecde3f7b37b9f80ce4711c036733d18ec4f4"
+    },
+    "methodology/APPROVED_PROTOCOL.md": {
+      "handoff_origin": {
+        "kind": "standalone aggregate summary",
+        "source_sha256": {
+          "configs/confirmatory-reduced.toml": "bbde61114955c47c7b8a25ca9687722c1f02bead12560ff3d505b414280297d1",
+          "docs/PROTOCOL_APPROVAL.md": "3b061ba817bf063f766df458f82d17caa6409bfc70035627d1da4e21963eb529",
+          "runs/approved/reduced-inference-decision.json": "5a0d94780863cfd46265bdd3574c3376c225063ba1a08e4afd9a0b4cb0ae7fd0"
+        }
+      },
+      "handoff_source": "evidence/protocol/APPROVED_PROTOCOL.md",
+      "kind": "portable links only",
+      "original_sha256": "3cdc7b7217f51e4101f0924d51b5a02f4ad344f913580ace7000189c30b06440"
+    },
+    "methodology/DATASET_VERIFICATION.md": {
+      "handoff_origin": {
+        "kind": "aggregate excerpt, download procedure omitted",
+        "source_sha256": {
+          "docs/dataset-verification.md": "124c60c095bab6c4e0b4ded42e9b793ff47cb1e4fa815ec8a5f05e873a3799e6"
+        }
+      },
+      "handoff_source": "evidence/DATASET_VERIFICATION.md",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "7fd12e7c5cc56e61dcf8773d3df797e8ccc9484ef68bbb8a8ba618249b81c1aa"
+    },
+    "methodology/METHODS_AND_LIMITATIONS.md": {
+      "handoff_origin": {
+        "kind": "verbatim methodology prose with portable links and updated disclosure heading",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/METHODS_AND_LIMITATIONS.md": "ad5f99d5ee610735bf6025f562a4fe3fb381cec85c81573c3fd74afae4a4e04b"
+        }
+      },
+      "handoff_source": "evidence/METHODS_AND_LIMITATIONS.md",
+      "kind": "portable links only",
+      "original_sha256": "322cbf9765c77f9b4ef56a94845158bb42299e17e430de7c44e4a3f50665f003"
+    },
+    "methodology/STATISTICAL_METHODS.md": {
+      "handoff_origin": {
+        "kind": "standalone aggregate summary",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/lexical/analysis.json": "c3259de54081b05b38046b9f5b6601ce37ccf92e59848f4b2d52092a98ae95a1",
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/HUMAN_AUDIT_NOTES.md": "b983c34ff98dd15c11d5993f716d1dcadee6dc55b438b178bb817508a54d30ff",
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/audit_replay.py": "cc6ef05d686e718b00a84b101aca5b074aa41d7ba772da89908833c17810bc5a",
+          "configs/analysis-plan.toml": "389083de5d1ef408dce0dc79688214428f698c847c31e97e68f9c2c0ff9981b2",
+          "src/hausavision/statistics.py": "9157391691b634e1157914c6d100ec963fac3a8edd37394d811de3bf841a8e81",
+          "tools/focused_study.py": "d4c1880cd47bc6e059b804769bb9e0f692ca10e7131cb77ceac9ecb657d23f0f"
+        }
+      },
+      "handoff_source": "evidence/STATISTICAL_METHODS.md",
+      "kind": "portable links only",
+      "original_sha256": "ca24f4616372b804a196e171a63a501587d4c91546f7069c95548ac03addbd10"
+    },
+    "methodology/approved-design-record.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "runs/approved/reduced-cohort-decision.json": "63ae4df15ea2fd84cfc3303a93d9c8adf6c7aa264c93cf4012683eb25218ca71",
+          "runs/approved/reduced-inference-decision.json": "5a0d94780863cfd46265bdd3574c3376c225063ba1a08e4afd9a0b4cb0ae7fd0",
+          "runs/approved/reduced-sample/sampling-receipt.json": "30d9376527419e9883166fc0c5b76d6a04d7ac89f98a4f4af78330a33d4093ee",
+          "runs/returned-exploratory/reduced-01/verification/production-freeze.json": "917f8e36178a81218e5d328862d912ea7dcf9bf51746a87d8de4110a807889d4"
+        }
+      },
+      "handoff_source": "evidence/protocol/approved-design-record.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a98ebe333ea105d101b9fe390cb6b139cf02b32c5754ab0e777acc196346650f"
+    },
+    "reproducibility/src/hausavision/__init__.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "37a0a85ef62d99d766163ab857956bad99a4b925ce9bd230cb92ed2e4969bf8f",
+      "project_source": "src/hausavision/__init__.py"
+    },
+    "reproducibility/src/hausavision/annotations.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "dabe82327f9d87ad0bb0a3142b84ad48d1f79568d963abfa0bc6c083fe7d5d47",
+      "project_source": "src/hausavision/annotations.py"
+    },
+    "reproducibility/src/hausavision/config.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "7ea68218f214bd0c123a5b0e2bc4bc90c04680a7d84c4d7e6dcaa24ff789fb8f",
+      "project_source": "src/hausavision/config.py"
+    },
+    "reproducibility/src/hausavision/evaluation.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "51780f4a87debdde05813aa505f91718993ba2a3622e5735e9b171c683c892c2",
+      "project_source": "src/hausavision/evaluation.py"
+    },
+    "reproducibility/src/hausavision/extraction.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "86e5f6d1b788b52c5d2a6ae6cde73df226d6568875295c5f301cf50a28461098",
+      "project_source": "src/hausavision/models/extraction.py"
+    },
+    "reproducibility/src/hausavision/human.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "18eac8226b424bd6ae5d1909e39d874d4bd93a5b7829191f61a8e750b1196cd7",
+      "project_source": "src/hausavision/human.py"
+    },
+    "reproducibility/src/hausavision/statistics.py": {
+      "kind": "verbatim project source",
+      "original_sha256": "9157391691b634e1157914c6d100ec963fac3a8edd37394d811de3bf841a8e81",
+      "project_source": "src/hausavision/statistics.py"
+    },
+    "reproducibility/verify_results.py": {
+      "handoff_source": "verify_handoff.py",
+      "kind": "adapted verification tool",
+      "original_sha256": "ecd1a21f368a45a7ff0c3c83db7505fa3fa57fd2cfc49340e3b3ace7d93e95f0"
+    },
+    "results/HUMAN_AUDIT_PER_MODEL.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/HUMAN_AUDIT_PER_MODEL.csv": "89cb9ad6aaecef5a09f01886b34333689f8f9bc871433db2bf0f1a8f07409c17"
+        }
+      },
+      "handoff_source": "evidence/results/HUMAN_AUDIT_PER_MODEL.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "89cb9ad6aaecef5a09f01886b34333689f8f9bc871433db2bf0f1a8f07409c17"
+    },
+    "results/RESULTS_BRIEF.md": {
+      "handoff_origin": {
+        "kind": "aggregate editorial copy with portable links",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/REVISION_REPORT.md": "ad9c0f3022d2c24d78c64ecc4487b2ea867dfe38e01f18adf538f80296258ea7",
+          "artifacts/reduced-v1-analysis/manuscript-preparation/RESULTS_BRIEF.md": "fa0c250b22ba41ccf3fa2ec10de71837c4251bc439b01aa3f1ee76e9a690f339"
+        }
+      },
+      "handoff_source": "evidence/RESULTS_BRIEF.md",
+      "kind": "portable links only",
+      "original_sha256": "38a83b40a5a3c9f196316a86b32261c7aea7f85c680408f92f7c281e65b93b69"
+    },
+    "results/analysis.json": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/lexical/analysis.json": "c3259de54081b05b38046b9f5b6601ce37ccf92e59848f4b2d52092a98ae95a1"
+        }
+      },
+      "handoff_source": "evidence/results/analysis.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "c3259de54081b05b38046b9f5b6601ce37ccf92e59848f4b2d52092a98ae95a1"
+    },
+    "results/as-submitted-audit.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/as-submitted-audit.json": "d1aa77fa873d40bb828d5a1afaeaa9e86cb64bf8d58ed9f7a114f659a9ad5bc1"
+        }
+      },
+      "handoff_source": "evidence/results/as-submitted-audit.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "1ac0b24bf7e05f3084c5259d56891965e68da1c3c46a58977d4069e0a1483579"
+    },
+    "results/automatic-vs-semantic.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/automatic-vs-semantic.csv": "596d06736d2aa14947d1c24e2ecc38bf348c8fd4d9accd7b243af03047b8f96f"
+        }
+      },
+      "handoff_source": "evidence/results/automatic-vs-semantic.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "596d06736d2aa14947d1c24e2ecc38bf348c8fd4d9accd7b243af03047b8f96f"
+    },
+    "results/baseline-lexical.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/baseline-lexical.csv": "2f40d2e1a1989ca78bc2ee1904e5c0e90b7756c1cb1fe6685a1bc46c2b547908"
+        }
+      },
+      "handoff_source": "evidence/results/baseline-lexical.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "2f40d2e1a1989ca78bc2ee1904e5c0e90b7756c1cb1fe6685a1bc46c2b547908"
+    },
+    "results/condition_scores.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/lexical/condition_scores.csv": "092c884c840dc45d604be8f3433b82bac1312de09d62cc94fac21f8115251f9e"
+        }
+      },
+      "handoff_source": "evidence/results/condition_scores.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "092c884c840dc45d604be8f3433b82bac1312de09d62cc94fac21f8115251f9e"
+    },
+    "results/dataset_counts.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/lexical/dataset_counts.csv": "4dd57cf2af15c3b32e578da88f9dc5381a1311290a1a404161a019d371912363"
+        }
+      },
+      "handoff_source": "evidence/results/dataset_counts.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4dd57cf2af15c3b32e578da88f9dc5381a1311290a1a404161a019d371912363"
+    },
+    "results/first-pass-agreement.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "data/private-independent-review/reduced-v1/first-pass-complete-2026-12-08/verification.json": "762252086c07580e2fe73a8ed18484a30806a6c0256dfc0a3988c602bae5a506"
+        }
+      },
+      "handoff_source": "evidence/results/first-pass-agreement.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "9e16297b45b92bcc00d34ae52d4a5fb2fbe214480cef3c9906a1c07d72482914"
+    },
+    "results/matched-metric-totals.json": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/matched-metric-totals.json": "94bc6307afab50daa46bf4a85c6af3ae864a72ebe5f0e1f9f6d63c3a189e2e26"
+        }
+      },
+      "handoff_source": "evidence/results/matched-metric-totals.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "94bc6307afab50daa46bf4a85c6af3ae864a72ebe5f0e1f9f6d63c3a189e2e26"
+    },
+    "results/paired-english-hausa.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/paired-english-hausa.csv": "4833e1f842b9c7daeb24ea8592a92dc3d62b9ec57e3096d119b3525622b98558"
+        }
+      },
+      "handoff_source": "evidence/results/paired-english-hausa.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4833e1f842b9c7daeb24ea8592a92dc3d62b9ec57e3096d119b3525622b98558"
+    },
+    "results/paired-robustness.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/paired-robustness.csv": "4bd8fec6f990211d0079a697e58d4939348c59bbe164345bf16c324f7bb24976"
+        }
+      },
+      "handoff_source": "evidence/results/paired-robustness.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "4bd8fec6f990211d0079a697e58d4939348c59bbe164345bf16c324f7bb24976"
+    },
+    "results/paired_analysis.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/lexical/paired_analysis.csv": "74c9c401c9a994435b9e6ec864fee9e589544e63efb34edca4643b9756530425"
+        }
+      },
+      "handoff_source": "evidence/results/paired_analysis.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "74c9c401c9a994435b9e6ec864fee9e589544e63efb34edca4643b9756530425"
+    },
+    "results/primary-audit.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/primary-audit.json": "3a8b4be261ea1780e143e52e06d75a001aa3303f7956260516ac834ee8c86a75"
+        }
+      },
+      "handoff_source": "evidence/results/primary-audit.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "0bdc781411eba135e44208a3b73c4ebc9e15f209f447a2f06becb59f2f93e89a"
+    },
+    "results/primary-human-audit.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-preparation/primary-human-audit.csv": "0be2c8a4170568490d5b16a84a5de9cf340172655c302e4dc8b85c42b2a0107d"
+        }
+      },
+      "handoff_source": "evidence/results/primary-human-audit.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "0be2c8a4170568490d5b16a84a5de9cf340172655c302e4dc8b85c42b2a0107d"
+    },
+    "results/production-execution-aggregate.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "runs/returned-exploratory/reduced-01/gemma/run.json": "94cf83348f937268c9ae980183c4774c00df2b4728ad51bc32e04c89cbc668d5",
+          "runs/returned-exploratory/reduced-01/internvl/run.json": "a2ac3ddb81ce481d4f0f0a4c3ea94f50b2a3deb2aae2fe36a3e8f5366a5c206d",
+          "runs/returned-exploratory/reduced-01/qwen/run.json": "c62e6e753b33716fe1eebb27be17ed70f71655cd1e50aa47d50d15ddad2c39c9",
+          "runs/returned-exploratory/reduced-01/verification/production-freeze.json": "917f8e36178a81218e5d328862d912ea7dcf9bf51746a87d8de4110a807889d4"
+        }
+      },
+      "handoff_source": "evidence/results/production-execution-aggregate.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "5c8b52db917f528b2a400918131869099708bc963f738d472811829e57080ac6"
+    },
+    "results/punctuation-sensitivity-full.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v1/technical-audit/PUNCTUATION_SENSITIVITY_ANALYSIS.csv": "a9da13ec078fbcf9a51667c7ffecd2ab2df75502e47b689d4e40c361bb6c0ca7"
+        }
+      },
+      "handoff_source": "evidence/results/punctuation-sensitivity-full.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "a9da13ec078fbcf9a51667c7ffecd2ab2df75502e47b689d4e40c361bb6c0ca7"
+    },
+    "results/task4-language-sensitivity.json": {
+      "handoff_origin": {
+        "kind": "aggregate extract",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/task4-language-sensitivity.json": "ecbb7198154d9e31104df4fe167f68f8380fd020d38320e5a789070ebc79142d"
+        }
+      },
+      "handoff_source": "evidence/results/task4-language-sensitivity.json",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "d82b4ef49fa47c356d9cb03677f3d134f6f8e31e15641079af47aa39deb74dc7"
+    },
+    "tables/punctuation-sensitivity.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/tables/punctuation-sensitivity.csv": "7157061c8909deba1e1ffd790c2dc79acebf51089335413e19ed79bdfde095fd"
+        }
+      },
+      "handoff_source": "manuscript/tables/punctuation-sensitivity.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "7157061c8909deba1e1ffd790c2dc79acebf51089335413e19ed79bdfde095fd"
+    },
+    "tables/semantic-audit-match-outcomes.csv": {
+      "handoff_origin": {
+        "kind": "verbatim copy",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/tables/semantic-audit-match-outcomes.csv": "aa2efa78296be052b0f97f50c0c827bb533d2f6ee1efe7b2641ac5102ae7474e"
+        }
+      },
+      "handoff_source": "manuscript/tables/semantic-audit-match-outcomes.csv",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "aa2efa78296be052b0f97f50c0c827bb533d2f6ee1efe7b2641ac5102ae7474e"
+    },
+    "tables/table-01-baseline.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-01-baseline.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "994d7a6a04d21698c41ec7fff1720e73dbaa38c9b4c87e14fda919b9ed0d973e"
+    },
+    "tables/table-02-robustness.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-02-robustness.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "6c352702ded0d5ad78432970a9c141d2b8c8b81f9e1f1a7e6a445fd317036156"
+    },
+    "tables/table-03-human-audit.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-03-human-audit.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "263460a77b9c41b4705a9efef475896b40b187f1d519a7b814bb3a0647ba4969"
+    },
+    "tables/table-04-lexical-vs-semantic.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-04-lexical-vs-semantic.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "acdc04f33a88da863ed0e9a423095a180c2ae20474559c69386c48c908f76d43"
+    },
+    "tables/table-05-terminal-punctuation.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-05-terminal-punctuation.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "886a5960e44f96557936624db5031c4eb6910e1baec35510f229ae5af18b62b7"
+    },
+    "tables/table-06-semantic-match-outcomes.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-06-semantic-match-outcomes.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "36ded3d23c17d6587afb25b239bf9bcaffef8c056a2f28b61eb5bfa90faee96f"
+    },
+    "tables/table-07-detail-by-semantic-label.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-07-detail-by-semantic-label.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "fccd287b0eb8b627880776ba46a2f92d02d2d1a31f0ec133dc13b45ccf7d7e88"
+    },
+    "tables/table-08-unicode-punctuation.tex": {
+      "handoff_origin": {
+        "kind": "verbatim table extraction",
+        "source_sha256": {
+          "artifacts/reduced-v1-analysis/manuscript-draft-v3/manuscript.tex": "83612b0c34dc8f6341ce6b7f1c2cb67939d9a706bb4b94cd7d090660a89384c9"
+        }
+      },
+      "handoff_source": "manuscript/tables/table-08-unicode-punctuation.tex",
+      "kind": "verbatim handoff copy",
+      "original_sha256": "060f5dad0d23f2f7cc73a1ef135c506c19df27a5eca4fca87cf3a3ddfe6cdbbf"
+    }
+  },
+  "frozen_publication_manifest_files_verified": 31,
+  "frozen_publication_manifest_inputs_verified": 7,
+  "manuscript_authority": "manuscript-draft-v3",
+  "note": "Origins are archival provenance. This publication repository has no build dependency on the original checkout."
+}

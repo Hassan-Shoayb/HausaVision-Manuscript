@@ -1,0 +1,38 @@
+{
+  "title": "Beyond English: A Cross-Lingual Evaluation of Multimodal Large Language Models for Hausa Visual Question Answering",
+  "authors": [
+    {
+      "name": "Shaibu Hassan",
+      "affiliation_number": 1,
+      "affiliation": {
+        "institution": "Yobe State Information Technology Development Agency (YITDA)",
+        "unit": "Center for Artificial Intelligence & Robotics (CAIR)",
+        "city": "Damaturu",
+        "country": "Nigeria"
+      },
+      "orcid": "https://orcid.org/0009-0004-8283-462X",
+      "email": "engrshoayb@gmail.com"
+    },
+    {
+      "name": "Jibrin Abdullahi Dallatu",
+      "affiliation_number": 2,
+      "affiliation": {
+        "institution": "ITMO University",
+        "unit": "Faculty of Artificial Intelligence Technologies",
+        "city": "Saint Petersburg",
+        "country": "Russia"
+      },
+      "orcid": "https://orcid.org/0009-0000-0084-5140",
+      "email": "dallatuh@itmo.ru"
+    }
+  ],
+  "corresponding_author": null,
+  "abstract": "We compare Qwen3.5-4B, Gemma 4 E2B IT, and InternVL3.5-4B Instruct on 602 bilingual HaVQA question–answer pairs across 253 images. The paired English-minus-Hausa normalized exact-match differences were +1.50, +0.83, and +3.99 percentage points, respectively. Question, requested answer, and reference language changed together. In an exploratory 20-image audit, two authors judged 50 of 55 determinate English responses and 8 of 58 determinate Hausa responses semantically correct. The frozen exact-match rules missed 54 of these 58 correct responses. A post-hoc terminal-punctuation rescore recovered 13 of those misses under normalized exact match, all in English. The remaining 41 lexical mismatches are unexplained. In exploratory comparisons on 18 images per variant family, orthographic and paraphrase variants did not change exact-match counts, while token overlap sometimes changed. These findings show why single-reference lexical scores and image-grounded semantic judgments should be reported separately in bilingual visual question answering.",
+  "keywords": [
+    "Hausa",
+    "visual question answering",
+    "multilingual evaluation",
+    "linguistic robustness",
+    "semantic evaluation"
+  ]
+}

@@ -1,0 +1,4 @@
+model,pairs,effective_images,gap,lower,upper
+Qwen3.5-4B,602,202.0,1.50,0.48,2.72
+Gemma 4 E2B IT,602,202.0,0.83,-0.17,1.94
+InternVL3.5-4B Instruct,602,202.0,3.99,2.56,5.56

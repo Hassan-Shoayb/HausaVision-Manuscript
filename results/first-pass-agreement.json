@@ -1,0 +1,70 @@
+{
+  "agreement_as_recorded_including_disclosed_consultations": {
+    "language": {
+      "chance_agreement": 0.7111111111111111,
+      "kappa": 0.5673076923076923,
+      "label_agreements": 105,
+      "label_disagreements": 15,
+      "missing": 0,
+      "pointwise_95_interval": {
+        "kappa": [
+          0.3613002992778759,
+          0.7389292102366538
+        ],
+        "raw_agreement": [
+          0.825,
+          0.925
+        ]
+      },
+      "rated_by_both": 120,
+      "raw_agreement": 0.875,
+      "total": 120,
+      "undefined_bootstrap_draws": {
+        "kappa": 0,
+        "raw_agreement": 0
+      }
+    },
+    "semantic": {
+      "chance_agreement": 0.4543055555555556,
+      "kappa": 0.8778315092898956,
+      "label_agreements": 112,
+      "label_disagreements": 8,
+      "missing": 0,
+      "pointwise_95_interval": {
+        "kappa": [
+          0.8134746258833511,
+          0.9368107163221999
+        ],
+        "raw_agreement": [
+          0.9,
+          0.9666666666666667
+        ]
+      },
+      "rated_by_both": 120,
+      "raw_agreement": 0.9333333333333333,
+      "total": 120,
+      "undefined_bootstrap_draws": {
+        "kappa": 0,
+        "raw_agreement": 0
+      }
+    }
+  },
+  "agreement_intervals": {
+    "distinct_images": 20,
+    "effective_images": 20,
+    "method": "pointwise percentile bootstrap with complete paired judgments resampled together by frozen image",
+    "min_effective_images": 20,
+    "paired_cards_per_image": 6,
+    "probabilities": [
+      0.025,
+      0.975
+    ],
+    "quantiles": "linear interpolation at zero-based index (valid_count-1)*probability",
+    "resamples": 5000,
+    "seed": 42
+  },
+  "consensus_cards": 22,
+  "verified_blinded_review_cards": 120,
+  "verified_judgments": 480,
+  "verified_reviews": 240
+}

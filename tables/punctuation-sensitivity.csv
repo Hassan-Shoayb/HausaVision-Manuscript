@@ -1,0 +1,7 @@
+model,language,requests,primary_em_pct,primary_nem_pct,primary_token_f1_pct,posthoc_terminal_em_pct,posthoc_terminal_nem_pct,posthoc_terminal_token_f1_pct,posthoc_unicode_p_em_pct,posthoc_unicode_p_nem_pct,posthoc_unicode_p_token_f1_pct
+Qwen3.5-4B,English,602,2.16,2.16,10.39,3.49,37.04,50.09,3.49,37.04,50.18
+Qwen3.5-4B,Hausa,602,0.66,0.66,3.93,2.33,2.33,6.37,2.33,2.33,6.44
+Gemma 4 E2B IT,English,602,1.33,1.33,12.13,22.43,22.43,38.13,22.59,22.59,38.37
+Gemma 4 E2B IT,Hausa,602,0.50,0.50,4.97,0.50,0.50,5.58,0.50,0.50,5.64
+InternVL3.5-4B Instruct,English,602,3.99,3.99,15.76,32.72,36.88,51.63,32.72,36.88,51.63
+InternVL3.5-4B Instruct,Hausa,602,0.00,0.00,0.42,0.00,0.00,0.55,0.00,0.00,0.60

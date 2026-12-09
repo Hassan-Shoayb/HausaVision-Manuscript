@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Model & Language & Primary EM / NEM / F1 & Post-hoc terminal EM / NEM / F1 \\
+\midrule
+Qwen3.5-4B & English & 2.16 / 2.16 / 10.39 & 3.49 / 37.04 / 50.09 \\
+Qwen3.5-4B & Hausa & 0.66 / 0.66 / 3.93 & 2.33 / 2.33 / 6.37 \\
+Gemma 4 E2B IT & English & 1.33 / 1.33 / 12.13 & 22.43 / 22.43 / 38.13 \\
+Gemma 4 E2B IT & Hausa & 0.50 / 0.50 / 4.97 & 0.50 / 0.50 / 5.58 \\
+InternVL3.5-4B Instruct & English & 3.99 / 3.99 / 15.76 & 32.72 / 36.88 / 51.63 \\
+InternVL3.5-4B Instruct & Hausa & 0.00 / 0.00 / 0.42 & 0.00 / 0.00 / 0.55 \\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc terminal-punctuation sensitivity on the same 602 requests per model and language. Each triplet gives exact match (EM), normalized exact match (NEM), and mean token F1, expressed on a 0--100 scale.}
+\label{tab:punctuation}
+\end{table*}

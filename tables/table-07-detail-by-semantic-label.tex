@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\sbox{\vqatabbox}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Language & Semantic label & Answers & Raw EM hits & NEM hits & Positive F1 & Zero F1 & Mean F1 \\
+\midrule
+Qwen3.5-4B & English & Correct & 16 & 1 & 1 & 4 & 12 & 14.375 \\
+Qwen3.5-4B & English & Incorrect & 2 & 0 & 0 & 1 & 1 & 33.3333 \\
+Qwen3.5-4B & Hausa & Correct & 5 & 1 & 1 & 2 & 3 & 30.0 \\
+Qwen3.5-4B & Hausa & Incorrect & 14 & 0 & 0 & 2 & 12 & 4.1558 \\
+Gemma 4 E2B IT & English & Correct & 17 & 1 & 1 & 9 & 8 & 20.6752 \\
+Gemma 4 E2B IT & English & Incorrect & 2 & 0 & 0 & 1 & 1 & 5.8824 \\
+Gemma 4 E2B IT & Hausa & Correct & 3 & 0 & 0 & 1 & 2 & 22.2222 \\
+Gemma 4 E2B IT & Hausa & Incorrect & 16 & 0 & 0 & 4 & 12 & 3.8675 \\
+InternVL3.5-4B Instruct & English & Correct & 17 & 1 & 1 & 6 & 11 & 18.6275 \\
+InternVL3.5-4B Instruct & English & Incorrect & 1 & 0 & 0 & 0 & 1 & 0.0 \\
+InternVL3.5-4B Instruct & Hausa & Correct & 0 & 0 & 0 & 0 & 0 & --- \\
+InternVL3.5-4B Instruct & Hausa & Incorrect & 20 & 0 & 0 & 1 & 19 & 1.6667 \\
+\bottomrule
+\end{tabular}}
+\ifdim\wd\vqatabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\vqatabbox}}\else\usebox{\vqatabbox}\fi
+\caption{Human and lexical comparisons by checkpoint, language, and determinate semantic label. Mean token F1 uses a 0--100 scale. The empty InternVL Hausa correct stratum has no mean.}
+\label{tab:detail}
+\end{table}

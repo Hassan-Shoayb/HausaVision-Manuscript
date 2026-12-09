@@ -1,0 +1,40 @@
+{
+  "affected_group": {
+    "condition": "hausa_image",
+    "eligible": 20,
+    "model": "qwen"
+  },
+  "as_submitted_sensitivity": {
+    "language_conditional_rate": 0.7777777777777778,
+    "language_conditional_wilson_95": [
+      0.5478541568378739,
+      0.9099907189139831
+    ],
+    "language_determinate": 18,
+    "language_dispositions": {
+      "compliant": 14,
+      "indeterminate": 2,
+      "noncompliant": 4,
+      "uncertain": 0
+    }
+  },
+  "dimension": "language",
+  "first_pass_agreement_and_semantic_and_lexical_summaries_preserved": true,
+  "option": "A",
+  "original_first_pass_card": 4,
+  "primary": {
+    "language_conditional_rate": 0.7647058823529411,
+    "language_conditional_wilson_95": [
+      0.5273820188043501,
+      0.9044495567791988
+    ],
+    "language_determinate": 17,
+    "language_dispositions": {
+      "compliant": 13,
+      "indeterminate": 2,
+      "noncompliant": 4,
+      "uncertain": 1
+    }
+  },
+  "sensitivity": "as submitted (compliant)"
+}

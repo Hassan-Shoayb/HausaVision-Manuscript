@@ -1,0 +1,7 @@
+model,variant,pairs,baseline_hits,variant_hits,exact_gap_pp,f1_gap_pp,answer_agreement
+Qwen3.5-4B,Orthographic,18,1,1,0.00,-2.96,4/18
+Qwen3.5-4B,Paraphrase,18,1,1,0.00,-4.09,2/18
+Gemma 4 E2B IT,Orthographic,18,0,0,0.00,-1.65,5/18
+Gemma 4 E2B IT,Paraphrase,18,0,0,0.00,-4.99,1/18
+InternVL3.5-4B Instruct,Orthographic,18,0,0,0.00,0.00,4/18
+InternVL3.5-4B Instruct,Paraphrase,18,0,0,0.00,-1.85,1/18

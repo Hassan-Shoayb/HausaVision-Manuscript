@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\sbox{\vqatabbox}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Semantic label & Answers & Raw EM hits & NEM hits & Positive token F1 & Zero token F1 \\
+\midrule
+Correct & 58 & 4 & 4 & 22 & 36 \\
+Incorrect & 55 & 0 & 0 & 9 & 46 \\
+\bottomrule
+\end{tabular}}
+\ifdim\wd\vqatabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\vqatabbox}}\else\usebox{\vqatabbox}\fi
+\caption{Matched human and lexical outcomes for the 113 answers with a determinate semantic judgment. The seven semantically uncertain answers are outside these cross-tabulations. Token F1 is based on multiset token overlap.}
+\label{tab:metric}
+\end{table*}

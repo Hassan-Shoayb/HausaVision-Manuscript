@@ -1,0 +1,4 @@
+scoring_outcome,English,Hausa,Total
+Primary strict exact match,3,1,4
+Additional NEM match after terminal stripping,13,0,13
+Unexplained mismatch after both punctuation rules,34,7,41

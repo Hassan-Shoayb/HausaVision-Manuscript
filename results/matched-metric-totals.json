@@ -1,0 +1,16 @@
+{
+  "correct": {
+    "n": 58,
+    "normalized_exact_matches": 4,
+    "positive_f1": 22,
+    "raw_exact_matches": 4,
+    "zero_f1": 36
+  },
+  "incorrect": {
+    "n": 55,
+    "normalized_exact_matches": 0,
+    "positive_f1": 9,
+    "raw_exact_matches": 0,
+    "zero_f1": 46
+  }
+}

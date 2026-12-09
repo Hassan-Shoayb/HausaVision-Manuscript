@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\sbox{\vqatabbox}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Variant & Pairs & Original / variant NEM hits & NEM gap (pp) & F1 gap (pp) & Same normalized answer \\
+\midrule
+Qwen3.5-4B & Orthographic & 18 & 1 / 1 & 0.00 & -2.96 & 4/18 \\
+Qwen3.5-4B & Paraphrase & 18 & 1 / 1 & 0.00 & -4.09 & 2/18 \\
+Gemma 4 E2B IT & Orthographic & 18 & 0 / 0 & 0.00 & -1.65 & 5/18 \\
+Gemma 4 E2B IT & Paraphrase & 18 & 0 / 0 & 0.00 & -4.99 & 1/18 \\
+InternVL3.5-4B Instruct & Orthographic & 18 & 0 / 0 & 0.00 & 0.00 & 4/18 \\
+InternVL3.5-4B Instruct & Paraphrase & 18 & 0 / 0 & 0.00 & -1.85 & 1/18 \\
+\bottomrule
+\end{tabular}}
+\ifdim\wd\vqatabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\vqatabbox}}\else\usebox{\vqatabbox}\fi
+\caption{Matched exploratory comparisons on 18 images per variant family. Differences are original Hausa minus variant (percentage points, pp). Negative F1 differences indicate higher token overlap on variant prompts. Both exact-match counts have a denominator of 18. The approved effective-image cutoff precludes confidence intervals for these contrasts.}
+\label{tab:robust}
+\end{table*}

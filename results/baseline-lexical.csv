@@ -1,0 +1,7 @@
+model,language,n,raw_em_hits,normalized_em_hits,token_f1
+Qwen3.5-4B,English,602,13,13,10.39
+Qwen3.5-4B,Hausa,602,4,4,3.93
+Gemma 4 E2B IT,English,602,8,8,12.13
+Gemma 4 E2B IT,Hausa,602,3,3,4.97
+InternVL3.5-4B Instruct,English,602,24,24,15.76
+InternVL3.5-4B Instruct,Hausa,602,0,0,0.42

@@ -1,0 +1,59 @@
+{
+  "approved_bootstrap_settings": {
+    "min_clusters": 20,
+    "replicates": 5000,
+    "run_test": false,
+    "seed": 42
+  },
+  "cohort": {
+    "approved_for_sampling": true,
+    "decision_date": "2026-12-06",
+    "manifest_sha256": "97def4426f9f112c45a86be745bfd109cc04a1d125f8ec585875cdda6c860dfb",
+    "protocol_revision": "reduced-v1"
+  },
+  "inference": {
+    "approved_for_inference": true,
+    "hashes": {
+      "analysis_plan_sha256": "389083de5d1ef408dce0dc79688214428f698c847c31e97e68f9c2c0ff9981b2",
+      "annotation_decision_sha256": "a7f8f9d5473be5625fcdb589a442227f82f4f4fb475e61e2e0acb769dba71d5f",
+      "answer_audit_sha256": "95d032533f665f03cb5930e0294d44dc0249244d3d5a2523be8aef2f10b28f0c",
+      "cohort_decision_sha256": "63ae4df15ea2fd84cfc3303a93d9c8adf6c7aa264c93cf4012683eb25218ca71",
+      "configuration_sha256": "bbde61114955c47c7b8a25ca9687722c1f02bead12560ff3d505b414280297d1",
+      "dataset_provenance_sha256": "c3c46cba4fc316b15ac9df6d4e2835483bc4ad63f030436c610275e05a01b2d4",
+      "manifest_sha256": "97def4426f9f112c45a86be745bfd109cc04a1d125f8ec585875cdda6c860dfb",
+      "variant_assignments_sha256": "c750a6da4dc5fbf41f003fb622885958fdbdd126ead8d8f13765bbbf889f5709",
+      "variants_sha256": "56d92e7fe24515dd05f030214eee91b518a4af402d0d0191f0848c4069bdf798"
+    },
+    "protocol_revision": "reduced-v1",
+    "workload": {
+      "answer_audit_tasks_max": 120,
+      "answer_semantic_and_language_labels_max": 480,
+      "criterion_or_label_selections_before_consensus": 624,
+      "cross_author_variant_reviews": 36,
+      "eligible_baseline_qa": 602,
+      "independent_answer_reviews_max": 240,
+      "inference_requests": 3720,
+      "per_model": {
+        "E01": 602,
+        "E02": 602,
+        "E05": 18,
+        "E06": 18
+      },
+      "review_records_before_consensus": 276,
+      "variant_assignments": 36,
+      "variant_review_criterion_responses": 144
+    }
+  },
+  "sampling": {
+    "answer_audit_seed": 1042,
+    "eligible_test_images": 253,
+    "manifest_sha256": "97def4426f9f112c45a86be745bfd109cc04a1d125f8ec585875cdda6c860dfb",
+    "robustness_seed": 42,
+    "shared_image_count": 2,
+    "variant_type_counts": {
+      "hooked_letter": 5,
+      "orthographic": 15,
+      "paraphrase": 20
+    }
+  }
+}

@@ -1,0 +1,13 @@
+model,language,human_label,n,raw_exact_matches,normalized_exact_matches,positive_f1,zero_f1,mean_f1_pct
+Qwen3.5-4B,English,correct,16,1,1,4,12,14.375
+Qwen3.5-4B,English,incorrect,2,0,0,1,1,33.3333
+Qwen3.5-4B,Hausa,correct,5,1,1,2,3,30.0
+Qwen3.5-4B,Hausa,incorrect,14,0,0,2,12,4.1558
+Gemma 4 E2B IT,English,correct,17,1,1,9,8,20.6752
+Gemma 4 E2B IT,English,incorrect,2,0,0,1,1,5.8824
+Gemma 4 E2B IT,Hausa,correct,3,0,0,1,2,22.2222
+Gemma 4 E2B IT,Hausa,incorrect,16,0,0,4,12,3.8675
+InternVL3.5-4B Instruct,English,correct,17,1,1,6,11,18.6275
+InternVL3.5-4B Instruct,English,incorrect,1,0,0,0,1,0.0
+InternVL3.5-4B Instruct,Hausa,correct,0,0,0,0,0,
+InternVL3.5-4B Instruct,Hausa,incorrect,20,0,0,1,19,1.6667

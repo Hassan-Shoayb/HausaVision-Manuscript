@@ -1,0 +1,4 @@
+# Python 3.11–3.13, matching the source project's supported range.
+# The publication verifier and included scoring modules use the standard library.
+# For manuscript compilation install Tectonic 0.17 or a standard LaTeX distribution with BibTeX.
+# The separate production runtime is recorded in results/production-execution-aggregate.json.

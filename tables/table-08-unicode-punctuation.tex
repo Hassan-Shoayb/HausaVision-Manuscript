@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Model & Language & EM & NEM & Mean token F1 \\
+\midrule
+Qwen3.5-4B & English & 3.49 & 37.04 & 50.18 \\
+Qwen3.5-4B & Hausa & 2.33 & 2.33 & 6.44 \\
+Gemma 4 E2B IT & English & 22.59 & 22.59 & 38.37 \\
+Gemma 4 E2B IT & Hausa & 0.50 & 0.50 & 5.64 \\
+InternVL3.5-4B Instruct & English & 32.72 & 36.88 & 51.63 \\
+InternVL3.5-4B Instruct & Hausa & 0.00 & 0.00 & 0.60 \\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc deletion of all Unicode punctuation on the same 602 baseline requests per checkpoint and language. Values are percentages or mean token F1 on the 0--100 scale. Internal punctuation can carry meaning, so the table reports a scoring sensitivity.}
+\label{tab:unicode-punctuation}
+\end{table}

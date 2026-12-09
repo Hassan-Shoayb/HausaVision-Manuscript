@@ -1,0 +1,7 @@
+model,language,planned,available,missing,semantic_correct,semantic_incorrect,semantic_uncertain,semantic_determinate,semantic_correct_pct,semantic_ci95_low_pct,semantic_ci95_high_pct,language_compliant,language_noncompliant,language_indeterminate,language_uncertain,language_determinate,language_compliant_pct,language_ci95_low_pct,language_ci95_high_pct,language_as_submitted_compliant,language_as_submitted_determinate,language_as_submitted_pct,language_as_submitted_ci95_low_pct,language_as_submitted_ci95_high_pct,verification_status
+Qwen3.5-4B,English,20,20,0,16,2,2,18,88.888889,67.200235,96.898048,18,0,2,0,18,100.000000,82.412078,100.000000,18,18,100.000000,82.412078,100.000000,Confirmed
+Qwen3.5-4B,Hausa,20,20,0,5,14,1,19,26.315789,11.806412,48.791551,13,4,2,1,17,76.470588,52.738202,90.444956,14,18,77.777778,54.785416,90.999072,Confirmed
+Gemma 4 E2B IT,English,20,20,0,17,2,1,19,89.473684,68.605917,97.064144,19,0,1,0,19,100.000000,83.182078,100.000000,19,19,100.000000,83.182078,100.000000,Confirmed
+Gemma 4 E2B IT,Hausa,20,20,0,3,16,1,19,15.789474,5.520472,37.565475,20,0,0,0,20,100.000000,83.887484,100.000000,20,20,100.000000,83.887484,100.000000,Confirmed
+InternVL3.5-4B Instruct,English,20,20,0,17,1,2,18,94.444444,74.242699,99.012481,18,0,2,0,18,100.000000,82.412078,100.000000,18,18,100.000000,82.412078,100.000000,Confirmed
+InternVL3.5-4B Instruct,Hausa,20,20,0,0,20,0,20,0.000000,0.000000,16.112516,12,7,0,1,19,63.157895,41.039533,80.850487,12,19,63.157895,41.039533,80.850487,Confirmed

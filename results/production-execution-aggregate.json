@@ -1,0 +1,284 @@
+{
+  "attempt": "reduced-01",
+  "date_as_recorded": "2026-12-07",
+  "duplicate_planned_keys": 0,
+  "exact_plan_rederived_and_every_input_field_matched": true,
+  "independent_run_seals_verified": true,
+  "missing_planned_keys": 0,
+  "models": {
+    "gemma": {
+      "answer_extraction_replay": "passed for all records under the approved source",
+      "approved_new_token_limit": 48,
+      "by_condition": {
+        "E01": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 0
+        },
+        "E02": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 1
+        },
+        "E05": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        },
+        "E06": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        }
+      },
+      "checkpoint": {
+        "id": "google/gemma-4-E2B-it",
+        "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37"
+      },
+      "config": {
+        "batch_size": 1,
+        "device": "cuda",
+        "dtype": "float16",
+        "generation": {
+          "do_sample": false,
+          "max_new_tokens": 48,
+          "thinking": false
+        },
+        "seed": 42
+      },
+      "execution": {
+        "accelerator": {
+          "cuda": "12.4",
+          "devices": [
+            "Tesla T4"
+          ],
+          "mps": false,
+          "torch": "2.6.0+cu124"
+        },
+        "device": "cuda:0",
+        "dtype": "torch.float16"
+      },
+      "quantization": null,
+      "runtime": {
+        "packages": {
+          "torch": "2.6.0+cu124",
+          "torchvision": "0.21.0+cu124",
+          "transformers": "5.13.0"
+        },
+        "python": "3.12.16"
+      },
+      "seal_sha256": "a4501de6cdd094f94ceb184933a39ad63541b6f3095841e54586abfe603a63f9",
+      "status": "complete",
+      "terminal_record_count": 1240,
+      "totals": {
+        "empty_extracted": 0,
+        "empty_response": 0,
+        "error": 0,
+        "successful": 1240,
+        "terminal": 1240,
+        "truncated": 1
+      },
+      "truncated_generated_token_counts": {
+        "48": 1
+      }
+    },
+    "internvl": {
+      "answer_extraction_replay": "passed for all records under the approved source",
+      "approved_new_token_limit": 48,
+      "by_condition": {
+        "E01": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 1
+        },
+        "E02": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 1
+        },
+        "E05": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        },
+        "E06": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        }
+      },
+      "checkpoint": {
+        "id": "OpenGVLab/InternVL3_5-4B-Instruct",
+        "revision": "a3fd3158be4027880d91ccee80ea8089559e0896"
+      },
+      "config": {
+        "batch_size": 1,
+        "device": "cuda",
+        "dtype": "float16",
+        "generation": {
+          "do_sample": false,
+          "max_new_tokens": 48,
+          "thinking": false
+        },
+        "seed": 42
+      },
+      "execution": {
+        "accelerator": {
+          "cuda": "12.4",
+          "devices": [
+            "Tesla T4"
+          ],
+          "mps": false,
+          "torch": "2.6.0+cu124"
+        },
+        "device": "cuda:0",
+        "dtype": "torch.float16"
+      },
+      "quantization": null,
+      "runtime": {
+        "packages": {
+          "torch": "2.6.0+cu124",
+          "torchvision": "0.21.0+cu124",
+          "transformers": "4.52.1"
+        },
+        "python": "3.12.16"
+      },
+      "seal_sha256": "96b42ed3b0bed1aa1f3d7dd982d79698dabfbc0a156135863a1ac12ea859caf3",
+      "status": "complete",
+      "terminal_record_count": 1240,
+      "totals": {
+        "empty_extracted": 0,
+        "empty_response": 0,
+        "error": 0,
+        "successful": 1240,
+        "terminal": 1240,
+        "truncated": 2
+      },
+      "truncated_generated_token_counts": {
+        "48": 2
+      }
+    },
+    "qwen": {
+      "answer_extraction_replay": "passed for all records under the approved source",
+      "approved_new_token_limit": 48,
+      "by_condition": {
+        "E01": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 0
+        },
+        "E02": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 602,
+          "terminal": 602,
+          "truncated": 3
+        },
+        "E05": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        },
+        "E06": {
+          "empty_extracted": 0,
+          "empty_response": 0,
+          "error": 0,
+          "successful": 18,
+          "terminal": 18,
+          "truncated": 0
+        }
+      },
+      "checkpoint": {
+        "id": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+      },
+      "config": {
+        "batch_size": 1,
+        "device": "cuda",
+        "dtype": "float16",
+        "generation": {
+          "do_sample": false,
+          "max_new_tokens": 48,
+          "thinking": false
+        },
+        "seed": 42
+      },
+      "execution": {
+        "accelerator": {
+          "cuda": "12.4",
+          "devices": [
+            "Tesla T4"
+          ],
+          "mps": false,
+          "torch": "2.6.0+cu124"
+        },
+        "device": "cuda:0",
+        "dtype": "torch.float16"
+      },
+      "quantization": null,
+      "runtime": {
+        "packages": {
+          "torch": "2.6.0+cu124",
+          "torchvision": "0.21.0+cu124",
+          "transformers": "5.13.0"
+        },
+        "python": "3.12.16"
+      },
+      "seal_sha256": "179f2d76e9043576d2a001027005b5df7428ab87d7dd25853dc00eb23f65beb3",
+      "status": "complete",
+      "terminal_record_count": 1240,
+      "totals": {
+        "empty_extracted": 0,
+        "empty_response": 0,
+        "error": 0,
+        "successful": 1240,
+        "terminal": 1240,
+        "truncated": 3
+      },
+      "truncated_generated_token_counts": {
+        "48": 3
+      }
+    }
+  },
+  "scope": "frozen reduced-v1 production inference, pre-human-review, no performance release",
+  "total_scheduled_requests": 3720,
+  "totals": {
+    "empty_extracted": 0,
+    "empty_response": 0,
+    "error": 0,
+    "successful": 3720,
+    "terminal": 3720,
+    "truncated": 6
+  }
+}

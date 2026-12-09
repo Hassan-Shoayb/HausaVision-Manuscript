@@ -1,0 +1,27 @@
+{
+  "approval_conditions_satisfied": true,
+  "approval_date": "2026-12-08",
+  "attempt": "reduced-01",
+  "author_attestation_digests": {
+    "hassan-shaibu": {
+      "consensus_signoff_sha256": "b4641df5bae830f1f34ff2dbd9f061d0a8eacff3fd7627c1da9d2a7e8343df37",
+      "dated_attestation_sha256": "61fc27c91a3cbf9fe26f627fbadee90ba3af7875f2f15583641d93be053b2244"
+    },
+    "jibrin-abdullahi-dallatu": {
+      "consensus_signoff_sha256": "5c30e406790fdf1700510b5fb6f911c38bede5092e04e6c925698db5c5b55cd3",
+      "dated_attestation_sha256": "cc88559b50e313bdbb0b4306fd9af043c6e38daaaf1d2f39d5cc53f2def6ce82"
+    }
+  },
+  "consensus_sha256": "ef93e4679685d29fa46c09b8a7bcb80991f96f85a8eeadab5f15dd6516c9fe9b",
+  "joint_option": "A",
+  "status": "both_authors_approved_analysis_and_unblinding",
+  "study": "reduced-v1",
+  "task_4_treatment": {
+    "ai_influence_on_final_label_and_note": "unknown; possible AI influence",
+    "as_submitted_sensitivity": "compliant",
+    "dimension": "language",
+    "original_first_pass_card": 4,
+    "primary": "uncertain",
+    "semantic_disposition": "retain_original"
+  }
+}

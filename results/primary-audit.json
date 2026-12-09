@@ -1,0 +1,482 @@
+{
+  "groups": {
+    "gemma": {
+      "english_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 1.0,
+        "language_conditional_wilson_95": [
+          0.8318207759473837,
+          1.0
+        ],
+        "language_determinate": 19,
+        "language_dispositions": {
+          "compliant": 19,
+          "indeterminate": 1,
+          "noncompliant": 0,
+          "uncertain": 0
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": 0.058823529411764705,
+              "positive": 1,
+              "semantic_n": 17,
+              "zero": 16
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 2,
+              "zero": 2
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": 0.058823529411764705,
+              "positive": 1,
+              "semantic_n": 17,
+              "zero": 16
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 2,
+              "zero": 2
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": 0.20675239792886851,
+              "positive": 9,
+              "semantic_n": 17,
+              "zero": 8
+            },
+            "incorrect": {
+              "mean": 0.058823529411764705,
+              "positive": 1,
+              "semantic_n": 2,
+              "zero": 1
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.8947368421052632,
+        "semantic_conditional_wilson_95": [
+          0.6860591728889099,
+          0.9706414397011299
+        ],
+        "semantic_correct": 17,
+        "semantic_determinate": 19,
+        "semantic_eligible_range": [
+          0.85,
+          0.9
+        ],
+        "semantic_incorrect": 2,
+        "semantic_uncertain": 1,
+        "unavailable": 0
+      },
+      "hausa_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 1.0,
+        "language_conditional_wilson_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "language_determinate": 20,
+        "language_dispositions": {
+          "compliant": 20,
+          "indeterminate": 0,
+          "noncompliant": 0,
+          "uncertain": 0
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 3,
+              "zero": 3
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 16,
+              "zero": 16
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 3,
+              "zero": 3
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 16,
+              "zero": 16
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": 0.2222222222222222,
+              "positive": 1,
+              "semantic_n": 3,
+              "zero": 2
+            },
+            "incorrect": {
+              "mean": 0.03867521367521368,
+              "positive": 4,
+              "semantic_n": 16,
+              "zero": 12
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.15789473684210525,
+        "semantic_conditional_wilson_95": [
+          0.05520471638534141,
+          0.37565475270329074
+        ],
+        "semantic_correct": 3,
+        "semantic_determinate": 19,
+        "semantic_eligible_range": [
+          0.15,
+          0.2
+        ],
+        "semantic_incorrect": 16,
+        "semantic_uncertain": 1,
+        "unavailable": 0
+      }
+    },
+    "internvl": {
+      "english_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 1.0,
+        "language_conditional_wilson_95": [
+          0.8241207763533425,
+          1.0
+        ],
+        "language_determinate": 18,
+        "language_dispositions": {
+          "compliant": 18,
+          "indeterminate": 2,
+          "noncompliant": 0,
+          "uncertain": 0
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": 0.058823529411764705,
+              "positive": 1,
+              "semantic_n": 17,
+              "zero": 16
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 1,
+              "zero": 1
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": 0.058823529411764705,
+              "positive": 1,
+              "semantic_n": 17,
+              "zero": 16
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 1,
+              "zero": 1
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": 0.18627450980392157,
+              "positive": 6,
+              "semantic_n": 17,
+              "zero": 11
+            },
+            "incorrect": {
+              "mean": 0.0,
+              "positive": 0,
+              "semantic_n": 1,
+              "zero": 1
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.9444444444444444,
+        "semantic_conditional_wilson_95": [
+          0.7424269921812741,
+          0.990124809021697
+        ],
+        "semantic_correct": 17,
+        "semantic_determinate": 18,
+        "semantic_eligible_range": [
+          0.85,
+          0.95
+        ],
+        "semantic_incorrect": 1,
+        "semantic_uncertain": 2,
+        "unavailable": 0
+      },
+      "hausa_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 0.631578947368421,
+        "language_conditional_wilson_95": [
+          0.41039533164803066,
+          0.8085048725486492
+        ],
+        "language_determinate": 19,
+        "language_dispositions": {
+          "compliant": 12,
+          "indeterminate": 0,
+          "noncompliant": 7,
+          "uncertain": 1
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": null,
+              "positive": 0,
+              "semantic_n": 0,
+              "zero": 0
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 20,
+              "zero": 20
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": null,
+              "positive": 0,
+              "semantic_n": 0,
+              "zero": 0
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 20,
+              "zero": 20
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": null,
+              "positive": 0,
+              "semantic_n": 0,
+              "zero": 0
+            },
+            "incorrect": {
+              "mean": 0.016666666666666666,
+              "positive": 1,
+              "semantic_n": 20,
+              "zero": 19
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.0,
+        "semantic_conditional_wilson_95": [
+          0.0,
+          0.16112515805281938
+        ],
+        "semantic_correct": 0,
+        "semantic_determinate": 20,
+        "semantic_eligible_range": [
+          0.0,
+          0.0
+        ],
+        "semantic_incorrect": 20,
+        "semantic_uncertain": 0,
+        "unavailable": 0
+      }
+    },
+    "qwen": {
+      "english_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 1.0,
+        "language_conditional_wilson_95": [
+          0.8241207763533425,
+          1.0
+        ],
+        "language_determinate": 18,
+        "language_dispositions": {
+          "compliant": 18,
+          "indeterminate": 2,
+          "noncompliant": 0,
+          "uncertain": 0
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": 0.0625,
+              "positive": 1,
+              "semantic_n": 16,
+              "zero": 15
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 2,
+              "zero": 2
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": 0.0625,
+              "positive": 1,
+              "semantic_n": 16,
+              "zero": 15
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 2,
+              "zero": 2
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": 0.14375,
+              "positive": 4,
+              "semantic_n": 16,
+              "zero": 12
+            },
+            "incorrect": {
+              "mean": 0.3333333333333333,
+              "positive": 1,
+              "semantic_n": 2,
+              "zero": 1
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.8888888888888888,
+        "semantic_conditional_wilson_95": [
+          0.672002348698212,
+          0.9689804773543876
+        ],
+        "semantic_correct": 16,
+        "semantic_determinate": 18,
+        "semantic_eligible_range": [
+          0.8,
+          0.9
+        ],
+        "semantic_incorrect": 2,
+        "semantic_uncertain": 2,
+        "unavailable": 0
+      },
+      "hausa_image": {
+        "available": 20,
+        "eligible": 20,
+        "language_conditional_rate": 0.7647058823529411,
+        "language_conditional_wilson_95": [
+          0.5273820188043501,
+          0.9044495567791988
+        ],
+        "language_determinate": 17,
+        "language_dispositions": {
+          "compliant": 13,
+          "indeterminate": 2,
+          "noncompliant": 4,
+          "uncertain": 1
+        },
+        "lexical_outcomes_by_determinate_semantic_label": {
+          "normalized_exact_match": {
+            "correct": {
+              "mean": 0.2,
+              "positive": 1,
+              "semantic_n": 5,
+              "zero": 4
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 14,
+              "zero": 14
+            }
+          },
+          "raw_exact_match": {
+            "correct": {
+              "mean": 0.2,
+              "positive": 1,
+              "semantic_n": 5,
+              "zero": 4
+            },
+            "incorrect": {
+              "mean": 0,
+              "positive": 0,
+              "semantic_n": 14,
+              "zero": 14
+            }
+          },
+          "token_f1": {
+            "correct": {
+              "mean": 0.3,
+              "positive": 2,
+              "semantic_n": 5,
+              "zero": 3
+            },
+            "incorrect": {
+              "mean": 0.04155844155844156,
+              "positive": 2,
+              "semantic_n": 14,
+              "zero": 12
+            }
+          }
+        },
+        "review_missing_among_available": 0,
+        "semantic_conditional_rate": 0.2631578947368421,
+        "semantic_conditional_wilson_95": [
+          0.11806412346782508,
+          0.487915508978151
+        ],
+        "semantic_correct": 5,
+        "semantic_determinate": 19,
+        "semantic_eligible_range": [
+          0.25,
+          0.3
+        ],
+        "semantic_incorrect": 14,
+        "semantic_uncertain": 1,
+        "unavailable": 0
+      }
+    }
+  },
+  "inference_scope": "exploratory image-weighted audit with two-author consensus",
+  "pre_consensus_agreement": {
+    "language": {
+      "kappa": 0.5673076923076923,
+      "missing": 0,
+      "rated_by_both": 120,
+      "raw_agreement": 0.875,
+      "total": 120
+    },
+    "semantic": {
+      "kappa": 0.8778315092898956,
+      "missing": 0,
+      "rated_by_both": 120,
+      "raw_agreement": 0.9333333333333333,
+      "total": 120
+    }
+  },
+  "protocol_revision": "reduced-v1",
+  "resolution_counts": {
+    "first_pass_agreement": 98,
+    "two_author_consensus": 22
+  }
+}

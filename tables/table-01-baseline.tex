@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\sbox{\vqatabbox}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & English EM / NEM & Hausa EM / NEM & English F1 & Hausa F1 & NEM gap [95\% CI] \\
+\midrule
+Qwen3.5-4B & 13/602 (2.16\%) & 4/602 (0.66\%) & 10.39 & 3.93 & +1.50 [0.48, 2.72] \\
+Gemma 4 E2B IT & 8/602 (1.33\%) & 3/602 (0.50\%) & 12.13 & 4.97 & +0.83 [-0.17, 1.94] \\
+InternVL3.5-4B Instruct & 24/602 (3.99\%) & 0/602 (0.00\%) & 15.76 & 0.42 & +3.99 [2.56, 5.56] \\
+\bottomrule
+\end{tabular}}
+\ifdim\wd\vqatabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\vqatabbox}}\else\usebox{\vqatabbox}\fi
+\caption{Paired English and Hausa baselines on 602 QA pairs per checkpoint. Raw EM and NEM gave identical counts. Mean token F1 is shown on a 0--100 scale. The final column gives the paired English-minus-Hausa NEM difference in percentage points with a pointwise image-clustered 95\% interval.}
+\label{tab:baseline}
+\end{table*}

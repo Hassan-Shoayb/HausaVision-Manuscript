@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you refer to this research, cite the approved HausaVision manuscript."
+title: "HausaVision-Manuscript"
+authors:
+  - name: "Shaibu Hassan"
+    orcid: "https://orcid.org/0009-0004-8283-462X"
+  - name: "Jibrin Abdullahi Dallatu"
+    orcid: "https://orcid.org/0009-0000-0084-5140"
+repository-code: "https://github.com/Hassan-Shoayb/HausaVision-Manuscript"
+preferred-citation:
+  type: unpublished
+  title: "Beyond English: A Cross-Lingual Evaluation of Multimodal Large Language Models for Hausa Visual Question Answering"
+  authors:
+    - name: "Shaibu Hassan"
+      orcid: "https://orcid.org/0009-0004-8283-462X"
+    - name: "Jibrin Abdullahi Dallatu"
+      orcid: "https://orcid.org/0009-0000-0084-5140"
+  url: "https://github.com/Hassan-Shoayb/HausaVision-Manuscript/blob/main/manuscript/manuscript.pdf"
