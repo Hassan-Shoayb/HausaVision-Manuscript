@@ -1,0 +1,7 @@
+# Install separately from Qwen/Gemma. OpenGVLab documents the 4.52.1 runtime.
+-r model-vision.txt
+transformers[torch,vision]==4.52.1
+timm==1.0.25
+einops==0.8.2
+# The last Intel macOS torch/torchvision wheels require the NumPy 1.x C ABI.
+numpy>=1.26,<2; sys_platform == "darwin" and platform_machine == "x86_64"

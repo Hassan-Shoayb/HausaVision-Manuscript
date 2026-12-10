@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HaVQA development annotation</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172330; background: #f3f6f5; }
+body { max-width: 900px; margin: 0 auto; padding: 1.75rem 1.1rem 4rem; }
+h1 { margin: 0 0 .7rem; font-size: clamp(1.65rem, 4vw, 2.4rem); }
+p { line-height: 1.55; }
+article { margin: 1.25rem 0; padding: 1.3rem; border: 1px solid #a9bdb7; border-radius: 12px; background: #fff; }
+article h2 { font-size: 1.12rem; margin-top: 0; }
+img { display: block; max-width: 100%; max-height: 390px; width: auto; height: auto; border-radius: 5px; }
+label { display: grid; gap: .35rem; margin: .85rem 0; font-weight: 600; }
+select, textarea, button { padding: .52rem .68rem; border-radius: 5px; border: 1px solid #506b62; font: inherit; }
+textarea { min-height: 3rem; }
+button { background: #155647; color: white; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #ae5309; outline-offset: 2px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#message { min-height: 1.5rem; }
+</style>
+<h1 id="title">HaVQA development annotation</h1>
+<p id="instruction"></p>
+<p id="scope"></p>
+<main id="items"></main>
+<button id="export" type="button">Download completed responses</button>
+<p id="message" role="status" aria-live="polite"></p>
+<script type="application/json" id="packet">__PACKET_DATA__</script>
+<script>
+"use strict";
+const packet = JSON.parse(document.getElementById("packet").textContent);
+if (packet.split === "test") {
+  document.title = "HaVQA approved test annotation";
+  document.getElementById("title").textContent = document.title;
+}
+const instructions = {
+  draft: "Write a Hausa question following the assigned transformation. Preserve the answer and what the image must show. Choose Skip and give a reason if the change would be implausible, ambiguous, or change the answer.",
+  revise: "Revise the rejected wording within its original transformation. Preserve the meaning and answer. The revision needs two fresh independent reviews.",
+  "review-meaning": "Compare the source and candidate questions using the image. Judge their meaning and whether the candidate is plausible for its assigned transformation. The reference answer is provided in the next packet.",
+  "review-answer": "Consider whether the candidate can be answered from this image and whether the original Hausa reference remains correct. Record uncertainty in your notes and mark the affected criterion No if you cannot establish it.",
+  adjudicate: "Review both judgments, the candidate and its source. Explain any disagreement and approve only if every criterion is satisfied. Reject items that require revision."
+};
+const labels = {
+  orthographic: "Orthographic variation", hooked_letter: "Hausa hooked-letter variation", paraphrase: "Meaning-preserving paraphrase",
+  code_switching: "Approved Hausa code-switching",
+  same_meaning: "Same meaning, referent, and scope", natural_for_variant_type: "Plausible Hausa for the assigned transformation",
+  answerable: "Candidate answerable from the same image", same_answer: "Original Hausa reference remains correct"
+};
+document.getElementById("instruction").textContent = instructions[packet.stage];
+document.getElementById("scope").textContent = `Private ${packet.split === "test" ? "test" : "development"} packet • ${packet.actor_id} • ${packet.items.length} assignments. Leave unfinished items blank and keep the exported JSON private.`;
+const node = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : {textContent: text});
+function textBox(parent, caption, language) {
+  const container = node("label", caption);
+  const box = node("textarea");
+  if (language) box.lang = language;
+  container.append(box);
+  parent.append(container);
+  return box;
+}
+
+const optionalNote = "[No explanatory note entered]";
+
+function choose(parent, caption, choices) {
+  const container = node("label", caption);
+  const select = node("select");
+  select.append(new Option("Choose…", ""));
+  for (const [value, label] of choices) select.append(new Option(label, value));
+  container.append(select);
+  parent.append(container);
+  return select;
+}
+function sentence(parent, label, value) {
+  const paragraph = node("p");
+  paragraph.append(node("strong", `${label} `));
+  const text = node("span", value);
+  text.lang = "ha";
+  paragraph.append(text);
+  parent.append(paragraph);
+}
+const main = document.getElementById("items");
+const responses = packet.items.map(item => {
+  const card = node("article");
+  card.append(node("h2", `${labels[item.variant_type]} · ${item.key}`));
+  const image = node("img");
+  image.src = item.image;
+  image.loading = "lazy";
+  image.alt = "HaVQA source image for this item";
+  card.append(image);
+  sentence(card, "Original Hausa question", item.source_question);
+  if (item.question !== undefined) sentence(card, "Candidate", item.question);
+  if (item.reference_answer !== undefined) sentence(card, "Original Hausa reference", item.reference_answer);
+  if (item.revision_reason !== undefined) card.append(node("p", `Revision requested: ${item.revision_reason}`));
+  main.append(card);
+  if (packet.stage === "draft" || packet.stage === "revise") {
+    const disposition = packet.stage === "draft" ? choose(card, "Disposition", [["drafted", "Draft"], ["skipped", "Skip"]]) : null;
+    const question = textBox(card, "New Hausa question", "ha");
+    const origin = choose(card, "Draft origin", [["human", "Human-authored"], ["machine_assisted", "Machine-assisted"]]);
+    const notes = textBox(card, "Notes (required for skips, revisions, orthographic conventions or machine assistance)");
+    return () => {
+      if (![disposition?.value, question.value.trim(), notes.value.trim(), origin.value].some(Boolean)) return null;
+      const explanationNeeded = disposition?.value === "skipped" || packet.stage === "revise" ||
+        item.variant_type !== "paraphrase" || origin.value === "machine_assisted";
+      if ((explanationNeeded && !notes.value.trim()) || (disposition && !disposition.value) ||
+          (disposition?.value === "skipped" ? Boolean(question.value.trim() || origin.value) : !(question.value.trim() && origin.value))) {
+        throw new Error(`Complete the required fields for ${item.key}. Enter notes for an exception or spelling convention.`);
+      }
+      const reply = {key: item.key, question: question.value.trim(), notes: notes.value.trim() || optionalNote};
+      if (origin.value) reply.origin = origin.value;
+      return disposition ? {...reply, status: disposition.value} : {...reply, candidate_sha256: item.candidate_sha256};
+    };
+  }
+  if (packet.stage === "adjudicate") {
+    item.reviews.forEach((review, index) => {
+      const verdicts = Object.entries(review.judgments).map(([key, answer]) => `${labels[key]} — ${answer ? "Yes" : "No"}`);
+      card.append(node("h3", `Independent reviewer ${index + 1}`), node("pre", [...verdicts, review.notes].join("\n")));
+    });
+    const decision = choose(card, "Decision", [["true", "Approve"], ["false", "Reject"]]);
+    const unanimouslyPositive = item.reviews.every(review => Object.values(review.judgments).every(Boolean));
+    const rationale = textBox(card, "Rationale (required for a rejection or any reviewer concern)");
+    return () => {
+      if (!decision.value && !rationale.value.trim()) return null;
+      if (!decision.value || (!(unanimouslyPositive && decision.value === "true") && !rationale.value.trim())) {
+        throw new Error(`Complete the decision and any required rationale for ${item.key}.`);
+      }
+      return {key: item.key, candidate_sha256: item.candidate_sha256, approved: decision.value === "true", rationale: rationale.value.trim() || optionalNote};
+    };
+  }
+  const criteria = packet.stage === "review-meaning" ? ["same_meaning", "natural_for_variant_type"] : ["answerable", "same_answer"];
+  const judgments = criteria.map(key => [key, choose(card, labels[key], [["true", "Yes"], ["false", "No"]])]);
+  const notes = textBox(card, "Notes (required for No or uncertainty)");
+  return () => {
+    if (!notes.value.trim() && judgments.every(([, select]) => !select.value)) return null;
+    if (judgments.some(([, select]) => !select.value) ||
+        (judgments.some(([, select]) => select.value === "false") && !notes.value.trim())) {
+      throw new Error(`Complete both judgments and explain any No or uncertainty for ${item.key}.`);
+    }
+    return {key: item.key, candidate_sha256: item.candidate_sha256, notes: notes.value.trim() || optionalNote,
+      judgments: Object.fromEntries(judgments.map(([key, select]) => [key, select.value === "true"]))};
+  };
+});
+document.getElementById("export").disabled = packet.items.length === 0;
+document.getElementById("export").addEventListener("click", () => {
+  const message = document.getElementById("message");
+  try {
+    const answers = responses.map(read => read()).filter(Boolean);
+    if (!answers.length) throw new Error("Complete at least one item before downloading a response.");
+    const {schema_version, stage, actor_id, plan_sha256} = packet;
+    const blob = new Blob([JSON.stringify({schema_version, stage, actor_id, plan_sha256, responses: answers}, null, 2)], {type: "application/json"});
+    const link = node("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `havqa-${stage}-${actor_id.replace(/[^a-z0-9_-]+/gi, "_")}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    message.textContent = `Download prepared for ${answers.length} responses.`;
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+</script>
+</html>

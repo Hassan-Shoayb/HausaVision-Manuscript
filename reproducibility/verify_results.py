@@ -1,4 +1,4 @@
-"""Verify the portable, aggregate-only HausaVision handoff with standard Python."""
+"""Verify the public HausaVision preprint and aggregate research package."""
 
 import csv
 import hashlib
@@ -8,6 +8,8 @@ import re
 
 HERE = Path(__file__).resolve().parents[1]
 MANUSCRIPT = HERE / "manuscript"
+FINAL = HERE / "final-publication"
+PRODUCTION = HERE / "reproducibility" / "production"
 PREP = HERE / "results"
 TABLES = HERE / "tables"
 FIGURES = HERE / "figures"
@@ -132,7 +134,8 @@ def check_manuscript(tex, md):
     cited = {key.strip() for group in re.findall(r"\\cite[tp]?(?:\[[^]]*\])*\{([^}]+)\}", tex)
              for key in group.split(",")}
     assert cited and cited <= set(keys), cited - set(keys)
-    assert (MANUSCRIPT / "acl.sty").is_file() and (MANUSCRIPT / "acl_natbib.bst").is_file()
+    assert not (MANUSCRIPT / "acl.sty").exists()
+    assert (MANUSCRIPT / "acl_natbib.bst").is_file()
     abstract = (MANUSCRIPT / "abstract.txt").read_text().strip()
     meta = json.loads((MANUSCRIPT / "submission-metadata.json").read_text())
     assert abstract == meta["abstract"] and abstract in md and abstract.replace("–", "--") in tex
@@ -144,21 +147,45 @@ def check_manuscript(tex, md):
                   "Yobe State Information Technology Development Agency", "Center for Artificial Intelligence & Robotics",
                   "Faculty of Artificial Intelligence Technologies", "ITMO University", "dallatuh@itmo.ru"):
         assert value in details
-    print(f"Checked six figure assets and captions, {len(cited)} cited keys, local LaTeX styles, abstract, and byline metadata.")
+    print(f"Checked six figure assets and captions, {len(cited)} cited keys, archived LaTeX bibliography style, abstract, and byline metadata.")
 
 
-def check_package_scope():
-    final_directory = HERE / "final-publication"
-    final_pdfs = {final_directory / "manuscript.pdf"}
-    final_pdfs.update(final_directory / "figures" / name for name in (
-        "automatic-vs-semantic.pdf",
-        "confidence_intervals.pdf",
-        "english_hausa_percent.pdf",
-        "paired-robustness-f1.pdf",
-        "posthoc-punctuation-nem.pdf",
-        "semantic-language-audit.pdf",
-    ))
-    assert all(path.is_file() for path in final_pdfs)
+def check_final_manuscript():
+    entries = {}
+    for line in (FINAL / "SHA256SUMS").read_text().splitlines():
+        checksum, name = line.split("  ", 1)
+        assert re.fullmatch(r"[0-9a-f]{64}", checksum)
+        assert not Path(name).is_absolute() and ".." not in Path(name).parts and name not in entries
+        entries[name] = checksum
+    assert set(entries) | {"SHA256SUMS"} == {
+        path.relative_to(FINAL).as_posix() for path in FINAL.rglob("*") if path.is_file()
+    }
+    for name, checksum in entries.items():
+        assert digest(FINAL / name) == checksum, name
+    tex = (FINAL / "manuscript.tex").read_text()
+    figures = re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", tex)
+    assert len(set(figures)) == len(figures) == 6
+    assert all(figure in entries and Path(figure).parent == Path("figures") for figure in figures)
+    key_groups = re.findall(r"\\cite[tp]?(?:\[[^]]*\])*\{([^}]+)\}", tex)
+    cited = {key.strip() for group in key_groups for key in group.split(",")}
+    keys = re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", (FINAL / "references.bib").read_text())
+    assert len(keys) == len(set(keys)) and cited and cited <= set(keys)
+    return {FINAL / name for name in (*figures, "manuscript.pdf")}
+
+
+def check_production_configs():
+    approved = json.loads((HERE / "methodology" / "approved-design-record.json").read_text())
+    hashes = approved["inference"]["hashes"]
+    assert digest(PRODUCTION / "configs" / "confirmatory-reduced.toml") == hashes["configuration_sha256"]
+    assert digest(PRODUCTION / "configs" / "analysis-plan.toml") == hashes["analysis_plan_sha256"]
+
+
+def check_package_scope(final_pdfs):
+    blank_templates = {PRODUCTION / name for name in (
+        "src/hausavision/annotation_form.html",
+        "tools/answer_review.html",
+        "tools/two_author_variants.html",
+    )}
     bindings = json.loads((HERE / "documentation" / "SOURCE_BINDINGS.json").read_text())
     assert bindings["manuscript_authority"] == "manuscript-draft-v3"
     for name, binding in bindings["files"].items():
@@ -172,7 +199,8 @@ def check_package_scope():
             continue
         if path.suffix.lower() in {".png", ".svg", ".pdf"}:
             assert path.parent == FIGURES or path == MANUSCRIPT / "manuscript.pdf" or path in final_pdfs
-        if path.suffix in {".jsonl", ".parquet", ".jpg", ".jpeg", ".webp", ".html", ".svgz", ".ipynb"}:
+        if (path.suffix in {".jsonl", ".parquet", ".jpg", ".jpeg", ".webp", ".svgz", ".ipynb"}
+                or path.suffix == ".html" and path not in blank_templates):
             raise AssertionError(str(path))
         if path.suffix not in {".md", ".json", ".csv", ".tex", ".bib"}:
             continue
@@ -190,8 +218,10 @@ def main():
     md = (MANUSCRIPT / "manuscript.md").read_text()
     verify_tables(tex, md)
     check_manuscript(tex, md)
-    check_package_scope()
-    print(f"Verified {count} SHA-256 digests, all eight tables against aggregate evidence, and portable paths.")
+    check_package_scope(check_final_manuscript())
+    check_production_configs()
+    print(f"Verified {count} SHA-256 digests, eight archived tables against aggregate evidence, "
+          "the final manuscript package, approved production configs, and portable paths.")
 
 
 if __name__ == "__main__":

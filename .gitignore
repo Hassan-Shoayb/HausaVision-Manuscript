@@ -13,3 +13,6 @@ __pycache__/
 *.out
 *.synctex.gz
 *.xdv
+
+# Optional archived manuscript build dependency
+/manuscript/acl.sty

@@ -1,0 +1,6 @@
+# Install a compatible torch/torchvision pair for your platform and CUDA runtime.
+torch>=2.1,<3
+torchvision>=0.16,<1
+Pillow>=10.2,<13
+accelerate==1.12.0
+safetensors>=0.4.3,<1

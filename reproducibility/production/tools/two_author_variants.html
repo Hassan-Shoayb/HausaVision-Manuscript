@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HausaVision variant work</title>
+<style>
+body{margin:0 auto;padding:1.5rem 1rem 4rem;max-width:54rem;font:16px/1.55 system-ui;color:#172934;background:#f2f6f6}
+h1{margin:0;font-size:2rem} article{background:white;border:1px solid #bfd0d2;border-radius:.7rem;padding:1.15rem;margin:1rem 0}
+h2{font-size:1.1rem;margin:.1rem 0 .7rem} img{display:block;max-width:100%;max-height:340px;margin:0 auto;border-radius:.3rem}
+label{display:block;font-weight:600;margin:.6rem 0}select,textarea,button{font:inherit;border:1px solid #5b7274;border-radius:.3rem;padding:.35rem .5rem}
+select{display:block} textarea{display:block;min-height:3rem;width:100%;box-sizing:border-box} button{background:#125f59;color:white;cursor:pointer}
+:focus-visible{outline:3px solid #c45f18;outline-offset:2px}details{margin:.6rem 0} .hint{color:#3c5963}.note{white-space:pre-wrap}
+</style>
+<h1 id="title">HausaVision variant work</h1>
+<p id="guide" class="hint"></p>
+<label>Reopen saved work <input id="restore" type="file" accept=".json,application/json"></label>
+<button id="download" type="button">Save progress or complete packet</button>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="cards"></main>
+<script type="application/json" id="packet">__PACKET_DATA__</script>
+<script>
+"use strict";
+const packet = JSON.parse(document.getElementById("packet").textContent);
+const stage = packet.stage;
+const labels = {orthographic:"Spelling variation",hooked_letter:"Hooked-letter variation",paraphrase:"Hausa paraphrase"};
+const criteria = {same_meaning:"Same meaning, referent and scope",natural_for_variant_type:"Plausible Hausa for this variant type",answerable:"Answerable from this image",same_answer:"Original Hausa reference remains correct"};
+const instructions = {
+  draft:"Draft the assigned variant. Preserve the intended answer and image evidence. Choose uncertain or reject if the requested transformation will not produce a defensible variant.",
+  review:"Check the exact candidate independently. Lock the meaning and naturalness choices before revealing the reference and checking answerability and answer preservation. Use notes for a negative or uncertain choice.",
+  consensus:"Discuss only these flagged cases with the other author. Each person returns their own decision and reason. Accept only when all four criteria hold for this exact unchanged wording. If the wording would need editing, leave the candidate uncertain or reject it."
+};
+const byId = id => document.getElementById(id);
+document.title = `HausaVision · ${stage} · ${packet.author_name}`;
+byId("title").textContent = document.title;
+byId("guide").textContent = `${packet.items.length} private assignments. ${instructions[stage]}`;
+const element = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : {textContent:text});
+const controls = new Map();
+const cap = buttons => buttons.map(value => [value,value[0].toUpperCase() + value.slice(1)]);
+function field(parent,labelText,choices) {
+  const label = element("label",labelText);
+  const input = element(choices ? "select" : "textarea");
+  if (choices) {
+    input.append(new Option("Choose…",""));
+    for (const [value,name] of choices) input.append(new Option(name,value));
+  }
+  label.append(input);
+  parent.append(label);
+  return input;
+}
+for (const item of packet.items) {
+  const card = element("article");
+  const image = element("img");
+  image.src = packet.images[item.image_id]; image.loading = "lazy"; image.alt = "Original HaVQA image";
+  card.append(element("h2",labels[item.variant_type]),image,element("p",`Original: ${item.original}`));
+  if (item.candidate) card.append(element("p",`Candidate: ${item.candidate}`));
+  const ui = {item};
+  if (stage === "draft") {
+    card.append(element("p",`Reference: ${item.reference}`));
+    ui.disposition=field(card,"Draft decision",[["drafted","Drafted and preserves the intended meaning and answer"],...cap(["rejected","uncertain"])]);
+    ui.question=field(card,"New Hausa question");
+    ui.origin=field(card,"Draft origin",[["human","Human"],["machine_assisted","Machine-assisted"]]);
+  } else if (stage === "review") {
+    const keys=Object.keys(criteria);
+    const choices=cap(["yes","no","uncertain"]);
+    ui.judgments=Object.fromEntries(keys.slice(0,2).map(key=>[key,field(card,criteria[key],choices)]));
+    const answer=element("section");
+    answer.hidden=true;
+    answer.append(element("p",`Reference: ${item.reference}`));
+    for (const key of keys.slice(2)) ui.judgments[key]=field(answer,criteria[key],choices);
+    const reveal=element("button","Lock first two choices and reveal reference");
+    reveal.type="button";
+    const lock=()=>{
+      if (!keys.slice(0,2).every(key=>ui.judgments[key].value)) return;
+      for (const key of keys.slice(0,2)) ui.judgments[key].disabled=true;
+      answer.hidden=false;
+      reveal.hidden=true;
+    };
+    reveal.addEventListener("click",lock);
+    ui.lock=lock;
+    card.append(reveal,answer);
+  } else {
+    card.append(element("p",`Reference: ${item.reference}`));
+    for (const [key,value] of Object.entries(item.prior_check)) card.append(element("p",`${criteria[key]}: ${value}`));
+    card.append(element("p",`Review concern: ${item.prior_note}`));
+    ui.disposition=field(card,"Consensus decision",[["accepted","Accept exact wording and attest all four criteria"],...cap(["rejected","uncertain"])]);
+  }
+  ui.notes=field(card,stage === "consensus"?"Reason for your consensus decision":"Notes for concerns or machine assistance");
+  byId("cards").append(card);
+  controls.set(item.task_id,ui);
+}
+function current(ui) {
+  const item=ui.item;
+  const row={task_id:item.task_id,actor:packet.actor,notes:ui.notes.value.trim()};
+  if (stage === "draft") {
+    Object.assign(row,{task_sha256:item.task_sha256,disposition:ui.disposition.value,question:ui.question.value.trim(),origin:ui.origin.value});
+    const complete=row.disposition === "drafted" ? row.question&&row.origin&&(row.origin!=="machine_assisted"||row.notes)
+      : row.disposition&&!row.question&&!row.origin&&row.notes;
+    return [row,complete];
+  }
+  row.candidate_sha256=item.candidate_sha256;
+  if (stage === "review") {
+    row.judgments=Object.fromEntries(Object.entries(ui.judgments).map(([key,select])=>[key,select.value]));
+    const choices=Object.values(row.judgments);
+    return [row,choices.every(Boolean)&&(choices.every(value=>value==="yes")||row.notes)];
+  }
+  Object.assign(row,{review_sha256:item.review_sha256,disposition:ui.disposition.value});
+  return [row,row.disposition&&row.notes];
+}
+byId("download").addEventListener("click",()=>{
+  const all=[...controls.values()].map(current);
+  const left=all.filter(([,complete])=>!complete).length;
+  const responses=all.map(([row])=>row);
+  const value={schema_version:packet.schema_version,stage,actor:packet.actor,packet_sha256:packet.packet_sha256,responses};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));
+  const link=element("a"); link.href=url; link.download=`hausavision-${stage}-${packet.actor}${left?"-progress":"-complete"}.json`;
+  link.click(); setTimeout(()=>URL.revokeObjectURL(url),500);
+  byId("message").textContent=left?`Progress saved. ${left} assignments still need a choice or reason.`:"Complete packet saved. Return it privately to the coordinator.";
+});
+byId("restore").addEventListener("change",async event=>{
+  try {
+    const previous=JSON.parse(await event.target.files[0].text());
+    if (previous.packet_sha256!==packet.packet_sha256||previous.actor!==packet.actor||previous.stage!==stage) throw Error();
+    for (const row of previous.responses) {
+      const ui=controls.get(row.task_id);
+      if (!ui) throw Error();
+      for (const key of ["disposition","question","origin","notes"]) if(ui[key]) ui[key].value=row[key]||"";
+      if (ui.judgments) {
+        for (const [key,select] of Object.entries(ui.judgments)) select.value=row.judgments[key]||"";
+        if (row.judgments.answerable||row.judgments.same_answer) ui.lock();
+      }
+    }
+    byId("message").textContent="Saved work reopened.";
+  } catch(error) { byId("message").textContent="Choose an export from this exact packet."; }
+});
+</script>

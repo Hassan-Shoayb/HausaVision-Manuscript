@@ -1,0 +1,27 @@
+{
+  "title": "Beyond English: A Cross-Lingual Evaluation of Multimodal Large Language Models for Hausa Visual Question Answering",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Single-reference lexical scores are widely used to compare question-answering performance across languages, but they can conflate answer correctness with wording and punctuation conventions. We study this problem for Hausa visual question answering using 602 paired English–Hausa question–answer items on 253 images from the HaVQA test set, evaluating three small open vision–language checkpoints (Qwen3.5-4B, Gemma 4 E2B IT, InternVL3.5-4B Instruct) zero-shot. Under the frozen protocol, English normalized exact match exceeded Hausa by 1.50, 0.83 and 3.99 percentage points, with normalized exact match below 4% in all six baseline cells; because question, requested answer and reference language change together, this contrast does not isolate language competence. In an exploratory audit of 120 answers on 20 images, two authors judged 50 of 55 determinate English answers but only 8 of 58 determinate Hausa answers correct, while exact match credited only 4 of the 58 answers judged correct. A post-hoc rescoring that removes one eligible terminal punctuation mark raised English normalized exact match to 22–37% and changed the ordering of the checkpoints on several measures. It recovered 13 normalized matches among answers judged correct. The other 41 remained unmatched across the rules examined, for causes we did not classify. A small variant study (18 items per family) was dominated by floor effects and is uninformative about robustness. Our audit of the HaVQA release also finds that 82 of 602 test rows share an image with the official validation split, whereas no image is shared between train and test. We recommend reporting lexical and semantic outcomes separately, with levels and denominators visible.</p>",
+  "creators": [
+    {
+      "name": "Hassan, Shaibu",
+      "affiliation": "Yobe State Information Technology Development Agency (YITDA), Center for Artificial Intelligence & Robotics (CAIR), Damaturu, Nigeria",
+      "orcid": "0009-0004-8283-462X"
+    },
+    {
+      "name": "Jibrin Abdullahi Dallatu",
+      "affiliation": "Faculty of Artificial Intelligence Technologies, ITMO University, Saint Petersburg, Russia",
+      "orcid": "0009-0000-0084-5140"
+    }
+  ],
+  "keywords": [
+    "Hausa",
+    "visual question answering",
+    "multilingual evaluation",
+    "evaluation metrics",
+    "semantic evaluation"
+  ],
+  "access_right": "open",
+  "notes": "Author-approved research preprint. The GitHub release contains the manuscript and a companion reproducibility package with aggregate research artifacts. See the repository licensing information for the separate terms that apply to the manuscript, software and third-party files."
+}

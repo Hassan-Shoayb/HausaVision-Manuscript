@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HausaVision private review</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#172530;background:#f3f6f5}body{max-width:64rem;margin:auto;padding:1rem}h1,h2,h3,p{margin:.35rem 0 .8rem}header,article,nav{padding:1rem;background:white;border:1px solid #b0c3bf;border-radius:.65rem}nav{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;position:sticky;top:.25rem;z-index:1}nav label{margin:0}button,select,input,textarea{font:inherit;padding:.38rem .55rem;border:1px solid #496a61;border-radius:.35rem;max-width:100%;box-sizing:border-box}button{background:#12604f;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #97702d;outline-offset:2px}label{display:grid;gap:.25rem;margin:.65rem 0}textarea{width:100%;min-height:4rem}img{display:block;max-width:100%;max-height:54vh;object-fit:contain;margin:.45rem auto 1rem}img.large{max-height:none}dl{display:grid;grid-template-columns:minmax(7rem,auto) 1fr;gap:.45rem;margin:.5rem 0 1rem}dt{font-weight:700}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}fieldset{border:1px solid #b0c3bf;border-radius:.35rem;margin:.75rem 0}#message{margin:1rem 0;color:#704600}summary{cursor:pointer}
+label[hidden]{display:none}
+</style>
+<header><h1 id="title">HausaVision private review</h1><p id="scope"></p><p id="instructions"></p>
+<details><summary>Judgment guidance</summary>
+<p>Assess the image and the answer to the exact question. Choose uncertain if the image, wording, or answerability prevents a defensible decision. A refusal on an answerable item is incorrect. Count values, natural equivalents and harmless detail can preserve meaning. For pairs, judge whether the answers convey the same meaning. Equivalent answers can both be visually incorrect.</p>
+<p>Judge requested language separately. Bare numbers, shared names and verbatim scene text can supply no language evidence. Select Language-indeterminate and its reason when wording gives no diagnostic evidence. Review any surrounding language if present. Use an explanatory note for uncertainty, unusual indeterminacy, or a dispute.</p></details></header>
+<nav><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><span id="progress" aria-live="polite"></span><button id="download" type="button">Download responses</button><label>Reopen your saved JSON<input id="restore" type="file" accept="application/json,.json"></label></nav>
+<p id="message" role="status" aria-live="polite"></p><main id="task"></main>
+<script type="application/json" id="packet">__REVIEW_PACKET__</script>
+<script>
+"use strict";
+const p = JSON.parse(document.getElementById("packet").textContent);
+const el = id => document.getElementById(id);
+const node = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : {textContent:text});
+const keyFields = ["task_id","review_kind","review_bundle_sha256","review_task_sha256","review_public_sha256"];
+const packetFields = ["schema_version","actor_id","kind","stage","packet_sha256"];
+const reasons = {bare_numeral:"Bare numeral",shared_name:"Name shared across languages",verbatim_transcription:"Verbatim scene text",other:"Other non-diagnostic form"};
+const choices = p.kind === "answer" ? {
+  semantic:["Semantic correctness",{correct:"Correct",incorrect:"Incorrect",uncertain:"Uncertain"}],
+  language:["Requested language",{compliant:"Compliant",noncompliant:"Noncompliant",indeterminate:"Language-indeterminate",uncertain:"Uncertain"}]
+} : {pair:["Answer equivalence",{equivalent:"Equivalent",different:"Different",uninterpretable:"Uninterpretable",uncertain:"Uncertain"}]};
+const consensus = p.stage === "consensus";
+const jointReview = p.stage === "adjudication" || consensus;
+const state = new Map();
+let index = 0;
+function getFields(record, keys){return Object.fromEntries(keys.map(key => [key,record[key]]));}
+function updateProgress(){
+  const complete = [...state.values()].filter(row => problems(row) === "").length;
+  el("progress").textContent = `${index+1} / ${p.tasks.length} · ${complete} ready to export`;
+  el("prev").disabled = index === 0;
+  el("next").disabled = index === p.tasks.length-1;
+}
+function problems(row){
+  if (Object.entries(choices).some(([key,[,options]]) => !Object.hasOwn(options,row.dispositions[key]))) return "Choose each judgment";
+  const neutral = row.dispositions.language === "indeterminate";
+  if ((neutral && !Object.hasOwn(reasons,row.reason_code)) || (!neutral && row.reason_code !== null)) return "Select the reason for language indeterminacy";
+  const needsNote = jointReview || row.reason_code === "other" || Object.values(row.dispositions).some(value => ["uncertain","uninterpretable"].includes(value));
+  return needsNote && !row.notes.trim() ? "Explain the unusual, uncertain or disputed judgment" : "";
+}
+function selectBox(parent, caption, options, value, change){
+  const label = node("label",caption), select = node("select");
+  select.append(new Option("Choose…",""));
+  for(const [key,text] of Object.entries(options)) select.append(new Option(text,key));
+  select.value = value || "";
+  select.addEventListener("change",() => change(select.value));
+  label.append(select); parent.append(label); return label;
+}
+function show(){
+  const task = p.tasks[index], card = node("article"), values = node("dl");
+  const row = state.get(task.task_id) || {...getFields(task,keyFields),dispositions:{},reason_code:null,notes:""};
+  const locked = new Set();
+  if(consensus){
+    const [first,second] = task.reviews;
+    for(const key of Object.keys(choices)){
+      if(first.dispositions[key] === second.dispositions[key] && (key !== "language" || first.reason_code === second.reason_code)){
+        locked.add(key);
+        row.dispositions[key] = first.dispositions[key];
+        if(key === "language") row.reason_code = first.reason_code;
+      }
+    }
+  }
+  const save = () => {state.set(task.task_id,row); updateProgress();};
+  card.append(node("h2",`Task ${index+1}`));
+  const image = node("img"), zoom = node("button","Enlarge image");
+  image.src = p.images[task.image_id]; image.alt = "Image for the visual question";
+  zoom.type = "button"; zoom.addEventListener("click",() => {zoom.textContent = image.classList.toggle("large") ? "Reduce image" : "Enlarge image";});
+  card.append(zoom,image);
+  function field(label,text){values.append(node("dt",label),node("dd",text));}
+  if(p.kind === "answer"){
+    field("Requested language",{en:"English",ha:"Hausa"}[task.requested_language]); field("Question",task.question); field("Answer",task.answer);
+  } else {
+    field("Question A",task.question_a); field("Answer A",task.answer_a); field("Question B",task.question_b); field("Answer B",task.answer_b);
+  }
+  card.append(values);
+  if(jointReview){
+    task.reviews.forEach((review,i) => {
+      const section = node("fieldset"); section.append(node("legend",`First-pass reviewer ${i+1}`));
+      for(const [key,value] of Object.entries(review.dispositions)) section.append(node("p",`${choices[key][0]} — ${choices[key][1][value]}`));
+      if(review.reason_code) section.append(node("p",reasons[review.reason_code]));
+      if(review.notes) section.append(node("p",review.notes));
+      card.append(section);
+    });
+  }
+  let reasonLabel;
+  for(const [key,[title,options]] of Object.entries(choices)){
+    const label=selectBox(card,title,options,row.dispositions[key],value => {
+      row.dispositions[key] = value;
+      if(key === "language"){
+        reasonLabel.hidden = value !== "indeterminate";
+        if(reasonLabel.hidden){row.reason_code=null;reasonLabel.querySelector("select").value="";}
+      }
+      save();
+    });
+    label.querySelector("select").disabled=locked.has(key);
+  }
+  if(p.kind === "answer"){
+    reasonLabel = selectBox(card,"Why language is indeterminate",reasons,row.reason_code,value => {row.reason_code=value || null;save();});
+    reasonLabel.hidden = row.dispositions.language !== "indeterminate";
+    reasonLabel.querySelector("select").disabled=locked.has("language");
+  }
+  const notes = node("label",jointReview ? "Decision rationale (required)" : "Notes (required for uncertain or unusual cases)");
+  const text = node("textarea"); text.value = row.notes; text.addEventListener("input",() => {row.notes=text.value;save();}); notes.append(text);card.append(notes);
+  el("task").replaceChildren(card);updateProgress();
+}
+el("scope").textContent = `${p.mode} · ${p.actor_id} · ${p.tasks.length} tasks`;
+el("instructions").textContent = consensus ? "Discuss only the disputed fields together and record a short shared rationale where you agree. Leave unresolved cards empty or choose Uncertain. Each author must separately confirm the exact saved JSON." : jointReview ? "Resolve each disputed decision and document your reasoning. Keep the private output in the study archive." : "Work independently on these blinded tasks. Keep your JSON private. Download during breaks and reopen the same file here to resume.";
+function move(step){index+=step;show();el("task").scrollIntoView({block:"nearest"});}
+el("prev").addEventListener("click",() => move(-1)); el("next").addEventListener("click",() => move(1));
+el("download").addEventListener("click",() => {
+  const entries = p.tasks.map((task,i) => [state.get(task.task_id),i]).filter(([row]) => row);
+  const incomplete = entries.filter(([row]) => problems(row));
+  const responses = entries.filter(([row]) => !problems(row)).map(([row]) => row);
+  if(!responses.length){el("message").textContent="Complete the required fields for at least one task.";return;}
+  const blob = new Blob([JSON.stringify({...getFields(p,packetFields),responses},null,2)],{type:"application/json"});
+  const link = node("a");link.href=URL.createObjectURL(blob);link.download=`hausavision-${p.kind}-${p.stage}-${p.actor_id.replace(/[^a-z0-9_-]+/gi,"_")}.json`;
+  document.body.append(link);link.click();link.remove();setTimeout(() => URL.revokeObjectURL(link.href),1000);
+  el("message").textContent = `Saved ${responses.length} complete responses. ${p.tasks.length-responses.length} tasks remain.`;
+  if(incomplete.length) el("message").textContent += ` First unfinished draft is task ${incomplete[0][1]+1}.`;
+});
+el("restore").addEventListener("change",async () => {
+  try{
+    const file=el("restore").files[0];if(!file)return;
+    const saved=JSON.parse(await file.text());
+    if(packetFields.some(key => saved[key] !== p[key]) || !Array.isArray(saved.responses)) throw new Error("That JSON belongs to a different packet.");
+    const tasks=new Map(p.tasks.map(task => [task.task_id,task])), restored=new Map();
+    for(const row of saved.responses){
+      const task=tasks.get(row.task_id);
+      if(!task || restored.has(row.task_id) || keyFields.some(key => row[key] !== task[key]) || problems(row)) throw new Error("The saved JSON has an invalid or mismatched response.");
+      restored.set(row.task_id,row);
+    }
+    if([...restored.keys()].some(key => state.has(key))) throw new Error("Current responses overlap the saved JSON. Reload this page first if you intend to restore it.");
+    for(const [key,row] of restored) state.set(key,row);
+    const next = p.tasks.findIndex(task => !state.has(task.task_id));if(next >= 0)index=next;
+    show();el("message").textContent=`Reopened ${restored.size} saved responses.`;
+  }catch(error){el("message").textContent=error.message;}finally{el("restore").value="";}
+});
+if(p.tasks.length)show();
+</script>
+</html>

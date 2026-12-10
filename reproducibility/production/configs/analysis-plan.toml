@@ -1,0 +1,8 @@
+# Candidate settings. Review the development simulation and approve before opening final inference.
+schema_version = 1
+replicates = 5000
+seed = 42
+min_clusters = 20
+run_test = false
+semantic_review = "full_census"
+# semantic_margin = 0.10  # Set only after agreeing on a meaningful margin.

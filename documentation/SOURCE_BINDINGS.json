@@ -306,17 +306,6 @@
       "kind": "verbatim handoff copy",
       "original_sha256": "32af8a3d73b648c9df46d075dcf428af44a8fbc00b1e522450355be96c4c44a3"
     },
-    "manuscript/acl.sty": {
-      "handoff_origin": {
-        "kind": "verbatim copy",
-        "source_sha256": {
-          "artifacts/reduced-v1-analysis/manuscript-draft-v3/acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
-        }
-      },
-      "handoff_source": "manuscript/acl.sty",
-      "kind": "verbatim handoff copy",
-      "original_sha256": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
-    },
     "manuscript/acl_natbib.bst": {
       "handoff_origin": {
         "kind": "verbatim copy",

@@ -1,0 +1,2 @@
+-r model-vision.txt
+transformers[torch,vision,chat_template]==5.13.0

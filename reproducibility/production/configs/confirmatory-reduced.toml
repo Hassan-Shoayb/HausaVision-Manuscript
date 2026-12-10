@@ -1,0 +1,21 @@
+# Reduced-v1. The runner's confirmatory mode is an approval and sealing safeguard.
+# The orthographic and paraphrase comparisons are exploratory.
+schema_version = 1
+mode = "confirmatory"
+dataset_mode = "image_disjoint"
+manifest = "../data/exploratory-reduced/candidate_image_disjoint.jsonl"
+variants = "../data/exploratory-reduced/ledger.json"
+variant_review = "two_author_exploratory"
+variant_types = ["orthographic", "hooked_letter", "paraphrase"]
+split = "test"
+models = ["qwen", "gemma", "internvl"]
+conditions = ["english_image", "hausa_image", "hausa_variant"]
+seed = 42
+batch_size = 1
+device = "cuda"
+dtype = "float16"
+
+[generation]
+max_new_tokens = 48
+do_sample = false
+thinking = false

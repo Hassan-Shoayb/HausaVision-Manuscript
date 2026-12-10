@@ -1,0 +1,27 @@
+HausaVision licensing and attribution
+
+Software
+========
+HausaVision software copied from the research codebase retains its original
+Apache License, Version 2.0. See reproducibility/LICENSE for the full license.
+Project-authored release verification code in reproducibility/ uses the same
+software license. The scope includes code and accompanying configuration under
+reproducibility/. Separate notices apply to third-party components.
+
+Manuscript, figures, documentation, and aggregate research outputs
+=================================================================
+The authors authorize public distribution of the materials in this repository.
+The authors reserve all rights in the manuscript and other author-owned
+research content. This release grants no additional reuse license for those
+materials.
+
+Third-party materials
+=====================
+The preserved manuscript/acl_natbib.bst carries its upstream LaTeX Project
+Public License redistribution notice. The archived v3 build can obtain the
+matching acl.sty directly from its upstream source. See reproducibility/README.md
+for the exact revision and checksum. The final preprint builds without it.
+
+Original HaVQA data and images, Visual Genome assets, and third-party model
+weights have their own rights and terms. They are outside this release. No
+license or rights in those materials are granted here.

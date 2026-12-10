@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hausavision"
+version = "0.1.0"
+description = "Reproducible bilingual Hausa visual question answering research"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+dependencies = [
+    "matplotlib>=3.9,<4",
+    "Pillow==12.2.0",
+    "pyarrow==24.0.0",
+]
+
+[dependency-groups]
+dev = ["ipykernel>=6.29,<8", "nbclient>=0.10,<1", "nbformat>=5.10,<6", "pytest>=8.4,<9"]
+
+[project.scripts]
+hausavision = "hausavision.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hausavision"]

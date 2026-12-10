@@ -1,6 +1,9 @@
 cff-version: 1.2.0
 message: "If you refer to this research, cite the approved HausaVision manuscript."
 title: "HausaVision-Manuscript"
+version: "1.0.0"
+date-released: "2026-12-10"
+url: "https://github.com/Hassan-Shoayb/HausaVision-Manuscript/releases/tag/v1.0.0"
 authors:
   - name: "Shaibu Hassan"
     orcid: "https://orcid.org/0009-0004-8283-462X"
