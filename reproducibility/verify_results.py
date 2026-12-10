@@ -148,6 +148,17 @@ def check_manuscript(tex, md):
 
 
 def check_package_scope():
+    final_directory = HERE / "final-publication"
+    final_pdfs = {final_directory / "manuscript.pdf"}
+    final_pdfs.update(final_directory / "figures" / name for name in (
+        "automatic-vs-semantic.pdf",
+        "confidence_intervals.pdf",
+        "english_hausa_percent.pdf",
+        "paired-robustness-f1.pdf",
+        "posthoc-punctuation-nem.pdf",
+        "semantic-language-audit.pdf",
+    ))
+    assert all(path.is_file() for path in final_pdfs)
     bindings = json.loads((HERE / "documentation" / "SOURCE_BINDINGS.json").read_text())
     assert bindings["manuscript_authority"] == "manuscript-draft-v3"
     for name, binding in bindings["files"].items():
@@ -160,7 +171,7 @@ def check_package_scope():
         if not path.is_file():
             continue
         if path.suffix.lower() in {".png", ".svg", ".pdf"}:
-            assert path.parent == FIGURES or path == MANUSCRIPT / "manuscript.pdf"
+            assert path.parent == FIGURES or path == MANUSCRIPT / "manuscript.pdf" or path in final_pdfs
         if path.suffix in {".jsonl", ".parquet", ".jpg", ".jpeg", ".webp", ".html", ".svgz", ".ipynb"}:
             raise AssertionError(str(path))
         if path.suffix not in {".md", ".json", ".csv", ".tex", ".bib"}:

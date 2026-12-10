@@ -1,0 +1,421 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=1.9cm,right=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=.9]{helvet}
+\usepackage{microtype}
+\usepackage{booktabs,array,graphicx,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period,skip=4pt]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{placeins}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{20,60,120}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={Beyond English: A Cross-Lingual Evaluation of Multimodal Large Language Models for Hausa Visual Question Answering},
+  pdfauthor={Shaibu Hassan and Jibrin Abdullahi Dallatu},
+  pdfkeywords={Hausa, visual question answering, multilingual evaluation, evaluation metrics, semantic evaluation}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1em}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{.85}
+\setlength{\dbltextfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.08}
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gray}Beyond English: Hausa Visual Question Answering}
+\fancyhead[R]{\small\sffamily\color{gray}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\AuthA}{Shaibu Hassan}
+\newcommand{\AuthB}{Jibrin Abdullahi Dallatu}
+\newcommand{\NEM}{NEM}
+\newcommand{\pp}{percentage points}
+\newcommand{\sbxrow}{\small}
+
+\title{\sffamily\bfseries\Large Beyond English: A Cross-Lingual Evaluation of Multimodal Large Language Models for Hausa Visual Question Answering}
+\date{}
+
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+{\sffamily\bfseries\Large Beyond English: A Cross-Lingual Evaluation of Multimodal\\[0.2em] Large Language Models for Hausa Visual Question Answering\par}
+\vspace{1.0em}
+{\large \AuthA\textsuperscript{1}\qquad \AuthB\textsuperscript{2}\par}
+\vspace{0.5em}
+{\small \textsuperscript{1}Yobe State Information Technology Development Agency (YITDA), Center for Artificial Intelligence \& Robotics (CAIR), Damaturu, Nigeria\\
+\href{https://orcid.org/0009-0004-8283-462X}{ORCID 0009-0004-8283-462X}\ \ \texttt{engrshoayb@gmail.com}\\[0.4em]
+\textsuperscript{2}Faculty of Artificial Intelligence Technologies, ITMO University, Saint Petersburg, Russia\\
+\href{https://orcid.org/0009-0000-0084-5140}{ORCID 0009-0000-0084-5140}\ \ \texttt{dallatuh@itmo.ru}\par}
+\end{center}
+\vspace{0.4em}
+\begin{center}\begin{minipage}{0.88\textwidth}
+{\sffamily\bfseries\small Abstract}\par\vspace{0.3em}
+\small
+Single-reference lexical scores are widely used to compare question-answering performance across languages, but they can conflate answer correctness with wording and punctuation conventions. We study this problem for Hausa visual question answering using 602 paired English--Hausa question--answer items on 253 images from the HaVQA test set, evaluating three small open vision--language checkpoints (Qwen3.5-4B, Gemma 4 E2B IT, InternVL3.5-4B Instruct) zero-shot. Under the frozen protocol, English normalized exact match exceeded Hausa by 1.50, 0.83 and 3.99 percentage points, with normalized exact match below 4\% in all six baseline cells; because question, requested answer and reference language change together, this contrast does not isolate language competence. In an exploratory audit of 120 answers on 20 images, two authors judged 50 of 55 determinate English answers but only 8 of 58 determinate Hausa answers correct, while exact match credited only 4 of the 58 answers judged correct. A post-hoc rescoring that removes one eligible terminal punctuation mark raised English normalized exact match to 22--37\% and changed the ordering of the checkpoints on several measures. It recovered 13 normalized matches among answers judged correct. The other 41 remained unmatched across the rules examined, for causes we did not classify. A small variant study (18 items per family) was dominated by floor effects and is uninformative about robustness. Our audit of the HaVQA release also finds that 82 of 602 test rows share an image with the official validation split, whereas no image is shared between train and test. We recommend reporting lexical and semantic outcomes separately, with levels and denominators visible.
+\par\vspace{0.4em}
+\noindent{\sffamily\bfseries Keywords:} Hausa, visual question answering, multilingual evaluation, evaluation metrics, semantic evaluation
+\end{minipage}\end{center}
+\vspace{0.8em}
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}\label{sec:intro}
+Visual question answering (VQA) asks a system to answer a natural-language question about an image \citep{antol2015vqa}. A bilingual evaluation adds a measurement problem. An English and a Hausa answer can identify the same visual information while differing in spelling, inflection, phrase length, specificity or punctuation. When a benchmark stores one reference answer per language, a score that rewards string identity may combine differences between languages with differences in how closely each model reproduces the reference's wording and formatting.
+
+HaVQA provides a basis for studying this problem because its English question--answer pairs were translated into Hausa with the images available to the translators \citep{parida2023havqa}. We compare English and Hausa conditions on the same image and question identity. This comparison changes the language of the question, the requested answer and the reference together, so it describes the bilingual task as executed and does not attribute the difference to any one of these factors, to language competence, or to causes inside the models.
+
+This paper makes five contributions.
+\begin{enumerate}
+\item \textbf{A data-integrity audit} of the pinned HaVQA release that separates validation--test image overlap (63 images) from train--test overlap (none), and reports exact-text recurrences (Section~\ref{sec:data}).
+\item \textbf{A frozen zero-shot evaluation} of three open checkpoints on 602 paired items, with image-clustered bootstrap intervals for the English--Hausa contrast (Section~\ref{sec:baseline}).
+\item \textbf{A clearly labelled post-hoc sensitivity analysis} showing how terminal punctuation changes exact-match scores and the descriptive ordering of checkpoints on several measures (Section~\ref{sec:posthoc}).
+\item \textbf{An exploratory two-author audit} of 120 answers on 20 images, comparing image-grounded human judgments with exact match and token F1 (Sections~\ref{sec:audit} and~\ref{sec:lexsem}).
+\item \textbf{An exploratory variant comparison} on 18 items per family that proved floor-limited and is reported as such (Section~\ref{sec:variants}).
+\end{enumerate}
+The model architectures and weights are those of their original developers. We evaluate them; we do not propose a new model or metric.
+
+\section{Related Work}\label{sec:related}
+\textbf{Visual question answering and its languages.} Open-ended VQA, with multiple reference answers to accommodate annotator variation, was established by \citet{antol2015vqa}. Cross-lingual extensions include xGQA, which carries English GQA questions into several languages \citep{pfeiffer2022xgqa}, and CVQA, which collects culturally situated questions in many languages \citep{romero2024cvqa}. The images in HaVQA come from Visual Genome \citep{krishna2017visualgenome}.
+
+\textbf{Hausa and African-language multimodal evaluation.} HaVQA supplies parallel English and Hausa questions and answers on Visual Genome images and reports baseline experiments on visual question answering and related tasks \citep{parida2023havqa}; it complements the Hausa Visual Genome resource for multimodal translation \citep{abdulmumin2022hausa}. \citet{mijiyawa2025hausa} evaluate HaVQA with a fixed-vocabulary classifier trained with multimodal augmentation; that setting differs from the open-generation, zero-shot protocol used here, so we make no numerical comparison. Related African-language multimodal evaluations include document-style VQA on standardized exams \citep{olufemi2025document} and culturally grounded multimodal QA \citep{tonja2026afrimcqa}. In text-only evaluation, IrokoBench reports large gaps between English and African languages across many models \citep{adelani2025irokobench}. Our study is narrower: a single dataset, three small checkpoints and a measurement question.
+
+\textbf{Answer evaluation and language fidelity.} \citet{marchisio2024languageconfusion} study failures of language models to respond in the requested language, which motivates scoring requested-language compliance separately from correctness. Automatic VQA accuracy can miss semantically appropriate answers, and language-model-based alternatives have been proposed \citep{manas2024vqa}; for African-language text QA, \citet{ijebu2025semantic} evaluate cross-encoder semantic scoring, including on Hausa. VQA-Rephrasings tests whether rewordings of a question change answers on the same image \citep{shah2019cycle}. We do not apply a learned semantic scorer. Instead we compare frozen lexical rules with two authors' judgments on the same answers, and we examine how much of the lexical shortfall a single scoring convention explains.
+
+\section{Dataset and Data-Integrity Audit}\label{sec:data}
+HaVQA pairs English question--answer records with Hausa translations on Visual Genome images. Each record has one question and one reference answer per language. We used the \texttt{default} configuration of \texttt{HausaNLP/HausaVQA} at revision \texttt{6aafa4bc724afbc7a804f5ed50fed370b074ee79}, verified the SHA-256 checksums of all four Parquet shards, and found 6,020 question--answer pairs (4,816 train, 602 validation, 602 test), matching the original split table; the original abstract reports 6,022 \citep{parida2023havqa,huggingfacehavqa}. The source paper's baseline describes 5,500 training and 520 test instances. The mapping to the released split is unresolved, so we omit a numerical comparison with that baseline.
+
+All QA identifiers were distinct and all four text fields were non-blank. Four training records lacked embedded images; the other 6,016 images decoded. We grouped records by the SHA-256 of image dimensions and decoded RGB pixels after EXIF orientation. Three identity methods (opaque path, encoded bytes, decoded pixels) gave the same pairwise counts (Table~\ref{tab:overlap}).
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split pair & Shared images & First rows & Second rows\\
+\midrule
+Train--Validation & 12 & 33 & 14\\
+Train--Test & 0 & 0 & 0\\
+Validation--Test & 63 & 165 & 82\\
+\bottomrule
+\end{tabular}
+\caption{Exact image identities shared between the official HaVQA splits, with the number of QA rows affected in each split.}
+\label{tab:overlap}
+\end{table}
+
+\textbf{What the overlap does and does not imply.} The validation and test splits share 63 exact images, affecting 82 of 602 test rows (13.6\%); one validation record and one test record share the image and all four text strings. Train and test share \emph{no} exact image. The hazard is therefore specific: a study that tunes prompts, selects models or chooses few-shot demonstrations on the validation split, or trains on train plus validation, and then reports on the official test split, may evaluate on images it has already seen. A model trained on the train split alone is not image-leaked into test by this route. Exact text recurrences are a separate matter: train and test share 79 exact English and 27 exact Hausa question--answer text pairs (involving 112 and 59 test rows), which could matter for fine-tuning or demonstration selection even though the images differ; short identical strings can also arise legitimately on different images.
+
+Our evaluation is zero-shot and uses no demonstrations from any split. We prepared an image-disjoint cohort, assigning each image group to its highest-priority original split (test, then validation, then training). The prepared splits share no exact image, and all 602 test questions on 253 images are retained. Both authors approved this cohort before sampling and inference. The eight model-pilot images and twelve annotation-pilot images had no exact match in the cohort. Prior exposure beyond the documented pilots is unknown. Exact hashing does not detect near-duplicates or crops, and exposure of any checkpoint to Visual Genome images during pretraining is unknown. The Hausa questions are translations of English questions, and each language has one reference per item.
+
+\section{Study Design and Setup}\label{sec:design}
+\textbf{RQ1: bilingual lexical performance.} For each of 602 matched QA identities, condition E01 presents the English question with the image, requests English, and scores against the English reference; E02 presents the Hausa question with the same image, requests Hausa, and scores against the Hausa reference. The task instruction is written in English in both conditions. Two further conditions (E03: Hausa question, English answer; E04: English question, Hausa answer) were outside the approved production design, as were text-only and mismatched-image controls. The contrast therefore changes question, requested answer and reference language together, and the absence of those controls means we cannot separate comprehension, generation and visual grounding. Images are kept together as clusters in uncertainty estimation.
+
+\textbf{RQ2--RQ3: exploratory Hausa variants.} A deterministic image-level draw (seed 42) selected one QA on each of 20 images. For each, an orthographic variant (E05) and a paraphrase (E06) of the Hausa question were drafted with generative-AI assistance by one author and checked by the other for meaning, naturalness, visual answerability and reference preservation. One candidate per family was rejected and one per family marked uncertain; the reasons are undocumented. No replacements were made, leaving 18 variants per family on the same 18 images. The orthographic edits comprised nine spacing changes, one hyphen insertion, three other single-letter edits and five hooked-letter substitutions. Each pair keeps the image, the requested answer language and the Hausa reference.
+
+\textbf{RQ4: exploratory human audit.} A separate pre-inference draw (seed 1042) selected 20 image--question pairs, one per image; it shared two images with the variant draw. The audit covers the six baseline answers per image (three checkpoints, two languages), 120 in total. The two authors were the only raters; each submitted a separate review of every answer with model identity, automatic scores, reference answer and the other rater's judgments hidden. The audit contains no judgment of answers to the variants.
+
+\textbf{Models and inference.} We evaluated three pretrained checkpoints zero-shot (Table~\ref{tab:models}). Gemma 4 E4B was replaced by E2B during development after a researcher-reported memory limitation on the target GPU, before the final inference configuration was approved. All three completed a separate eight-image development pilot. Each received the original image through its native preprocessing and chat template, so comparisons characterize checkpoint and inference configuration together. Each run used a separate Google Colab session on a Tesla T4 (PyTorch 2.6.0, CUDA 12.4), with unquantized FP16 weights, batch size one, seed 42, sampling disabled and a 48-new-token cap. Checkpoint files store mostly BF16 tensors (with a small FP32 component for Qwen); the models were run in FP16, and the effect of this precision choice was not examined. Qwen and Gemma had thinking disabled; InternVL used its default system message. The common prompt was ``Answer the question using the provided image. Respond briefly in [language]. Provide only the final answer. Question: [question]''. This instruction did not constrain output format.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}p{2.5cm}p{1.35cm}p{1.1cm}p{1.2cm}@{}}
+\toprule
+Checkpoint & Stored params & Transf.\ & Trunc.\\
+\midrule
+Qwen3.5-4B\newline\citep{qwen35} & 4.66 B & 5.13.0 & 3\\
+Gemma 4 E2B IT\newline\citep{gemma4e2b} & 5.12 B$^{\dagger}$ & 5.13.0 & 1\\
+InternVL3.5-4B Instruct\newline\citep{internvl35} & 4.73 B & 4.52.1 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Evaluated checkpoints. Trunc. = responses that reached the 48-token cap (all retained and scored). $^{\dagger}$The publisher reports 2.3 B effective parameters under a different convention. Immutable revisions: Qwen \texttt{851bf6e8\ldots cd0a}; Gemma \texttt{4adf1574\ldots 1c37}; InternVL \texttt{a3fd3158\ldots 0896} (full hashes in the repository).}
+\label{tab:models}
+\end{table}
+
+Raw decoded continuations, extracted answers and run metadata were archived in checksum-verified records. A versioned extractor removes model-native control markers and handles supported reasoning tags; replaying it reproduced all 3,720 archived answers. All 3,720 scheduled requests (1,240 per model: 602 English, 602 Hausa, 36 variants) returned a non-empty extracted answer without an inference error. Six baseline responses reached the token limit (three Hausa for Qwen; one Hausa for Gemma; one English and one Hausa for InternVL) and were scored as returned. The execution plan fixed dataset, variants, audited items, checkpoint revisions, prompts, inference settings and lexical analysis before the production run; the plan was approved by the authors internally and was not publicly pre-registered.
+
+\section{Metrics and Statistics}\label{sec:metrics}
+Each answer is compared with the single reference for that item and language. \emph{Raw exact match} (EM) requires identical strings. \emph{Normalized exact match} (NEM) applies Unicode NFC, lowercasing and whitespace collapsing first; punctuation and Hausa letter distinctions are preserved. \emph{Token F1} uses the same normalized strings and multiset whitespace-token overlap: with overlap $c$ and answer and reference token counts $n_a$ and $n_r$, the score is $2c/(n_a+n_r)$, so punctuation attached to a token affects it. Operational NEM assigns zero to unavailable or empty answers and uses all scheduled items; all production answers were available.
+
+Paired contrasts are QA-weighted: English minus Hausa for the baseline, and original Hausa minus variant for variant comparisons. Pointwise 95\% percentile intervals use 5{,}000 image-cluster bootstrap resamples (seed 42), drawing observed image groups with replacement and keeping all matched QA pairs of a drawn group, when at least 20 effective image groups contribute. With group sizes $n_i$, the effective count is $(\sum_i n_i)^2/\sum_i n_i^2 = 602^2/1{,}794\approx 202$ from 253 groups. Each variant comparison has 18 effective groups and receives no interval. The approved plan specifies no hypothesis tests, and we report none.
+
+In the human audit, each rater judged \emph{semantic correctness} (visually supported synonyms, equivalent numbers with compatible units and harmless elaboration were accepted) and \emph{requested-language compliance} separately. A bare numeral, shared name or verbatim scene transcription without diagnostic wording was language-indeterminate; a case where a rater could not reach a defensible judgment was uncertain. Disagreements were reconciled by documented consensus, which each author approved separately. We report pre-consensus raw agreement and Cohen's $\kappa$ \citep{cohen1960} for the submitted ratings, and rates with pointwise 95\% Wilson intervals \citep{wilson1927} over determinate decisions of the relevant dimension, with coverage counts. Lexical--semantic comparisons use the same semantically determinate answers.
+
+\section{Results}\label{sec:results}
+\subsection{English--Hausa baseline}\label{sec:baseline}
+Table~\ref{tab:baseline} gives the frozen primary results. Raw and normalized exact match produced identical hit counts in every group. English and Hausa hit counts were 13/602 (2.16\%) and 4/602 (0.66\%) for Qwen, 8/602 (1.33\%) and 3/602 (0.50\%) for Gemma, and 24/602 (3.99\%) and 0/602 (0.00\%) for InternVL. Every figure is below 4\%, so all comparisons concern small counts. The paired English-minus-Hausa NEM difference was $+1.50$ \pp{} for Qwen (95\% interval 0.48 to 2.72), $+0.83$ for Gemma ($-0.17$ to 1.94) and $+3.99$ for InternVL (2.56 to 5.56) (Figure~\ref{fig:ci}), about 202 effective image groups. English had the higher point estimate for all three checkpoints; the Gemma interval includes zero. These differences concern the two protocols as executed, not language competence (Section~\ref{sec:design}); Section~\ref{sec:posthoc} shows that their size depends strongly on the scoring rule.
+
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Checkpoint & English EM / NEM & Hausa EM / NEM & English F1 & Hausa F1 & NEM gap [95\% CI]\\
+\midrule
+Qwen3.5-4B & 13/602 (2.16\%) & 4/602 (0.66\%) & 10.39 & 3.93 & $+1.50$ [0.48, 2.72]\\
+Gemma 4 E2B IT & 8/602 (1.33\%) & 3/602 (0.50\%) & 12.13 & 4.97 & $+0.83$ [$-0.17$, 1.94]\\
+InternVL3.5-4B Instruct & 24/602 (3.99\%) & 0/602 (0.00\%) & 15.76 & 0.42 & $+3.99$ [2.56, 5.56]\\
+\bottomrule
+\end{tabular}
+\caption{Frozen primary results on 602 paired QA items per checkpoint. EM and NEM hit counts coincide. Token F1 is on a 0--100 scale. The last column is the paired English-minus-Hausa NEM difference in percentage points with a pointwise image-clustered 95\% interval.}
+\label{tab:baseline}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.78\textwidth]{figures/confidence_intervals.pdf}
+\caption{Paired English-minus-Hausa operational NEM difference (percentage points; frozen primary rule) on 602 QA pairs across 253 images, per checkpoint. Points are estimates; lines are pointwise 95\% image-clustered percentile intervals.}
+\label{fig:ci}
+\end{figure*}
+
+\subsection{Exploratory Hausa variant comparisons (floor-limited)}\label{sec:variants}
+Table~\ref{tab:robust} compares each variant with its source Hausa question on 18 images per family. NEM was 1/18 for Qwen and 0/18 for Gemma and InternVL for both the original and the variants in every comparison, and no pair changed exact-match status. Normalized answer strings were identical in only 1--5 of 18 pairs. Token F1 differences (original minus variant) were $-2.96$ and $-4.09$ \pp{} for Qwen, $-1.65$ and $-4.99$ for Gemma, and $0.00$ and $-1.85$ for InternVL (Figure~\ref{fig:robust}); negative values indicate higher mean overlap for the variant.
+
+These results are floor-limited. Original-question exact match is at most 1/18 in every cell, leaving little room for decreases. On the same 18 original Hausa items, mean token F1 was approximately 5.6 for Qwen, 2.6 for Gemma, and 0.0 for InternVL. For Qwen, the sole exact match was the only answer with positive token overlap. The 0.00-point InternVL orthography difference compares two zero scores. The 18 effective groups fall below the interval threshold, and the variant answers received no human evaluation. The observed changes are descriptive lexical outcomes.
+
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrcrrr@{}}
+\toprule
+Checkpoint & Variant & Pairs & Original / variant NEM hits & NEM gap (pp) & F1 gap (pp) & Same answer (norm.)\\
+\midrule
+Qwen3.5-4B & Orthographic & 18 & 1 / 1 & 0.00 & $-2.96$ & 4/18\\
+Qwen3.5-4B & Paraphrase & 18 & 1 / 1 & 0.00 & $-4.09$ & 2/18\\
+Gemma 4 E2B IT & Orthographic & 18 & 0 / 0 & 0.00 & $-1.65$ & 5/18\\
+Gemma 4 E2B IT & Paraphrase & 18 & 0 / 0 & 0.00 & $-4.99$ & 1/18\\
+InternVL3.5-4B Instruct & Orthographic & 18 & 0 / 0 & 0.00 & 0.00 & 4/18\\
+InternVL3.5-4B Instruct & Paraphrase & 18 & 0 / 0 & 0.00 & $-1.85$ & 1/18\\
+\bottomrule
+\end{tabular}
+\caption{Matched exploratory comparisons on 18 images per variant family. Gaps are original Hausa minus variant (percentage points). Negative F1 gaps indicate higher token overlap on variant prompts. The effective-image cutoff precludes confidence intervals.}
+\label{tab:robust}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.78\textwidth]{figures/paired-robustness-f1.pdf}
+\caption{Original Hausa minus variant mean token F1 (percentage points) on 18 images per family. Horizontal segments run from each estimate to zero. Original scores are near zero (see text), and the sample is below the protocol threshold for intervals; the figure should not be read as evidence of sensitivity or robustness.}
+\label{fig:robust}
+\end{figure*}
+
+\subsection{Exploratory blinded semantic and language audit}\label{sec:audit}
+The audit covers 120 answers on 20 images (20 per checkpoint--language group). The two raters agreed on every judgment field and the applicable language reason for 98 answers on the first pass and reached joint decisions on the remaining 22. Before consensus, semantic agreement was 112/120 (93.3\%; image-bootstrap 95\% interval 90.0\% to 96.7\%), $\kappa=0.878$ (0.813 to 0.937); language agreement was 105/120 (87.5\%; 82.5\% to 92.5\%), $\kappa=0.567$ (0.361 to 0.739), with chance agreement 0.71. These use the submitted first-pass labels.
+
+Table~\ref{tab:audit} and Figure~\ref{fig:audit} give semantic correctness and language compliance separately. Among semantically determinate answers, correct counts for English and Hausa were 16/18 and 5/19 for Qwen, 17/19 and 3/19 for Gemma, and 17/18 and 0/20 for InternVL. Across all groups the raters judged 58 answers correct, 55 incorrect and seven uncertain. Among language-determinate answers, compliance counts for English and Hausa were 18/18 and 13/17 (Qwen), 19/19 and 20/20 (Gemma), and 18/18 and 12/19 (InternVL). Language compliance and correctness separate: Gemma's Hausa answers were all judged compliant (20/20) yet only 3 of 19 determinate answers were correct, and InternVL's Hausa answers were judged correct in none of 20 cases while 12 of 19 determinate answers were compliant.
+
+In the primary analysis, one Qwen Hausa language judgment is treated as uncertain because the influence of a disclosed AI consultation on that submitted judgment cannot be established (Section~\ref{sec:ethics}); Qwen Hausa compliance is 13/17 (76.5\%; Wilson 52.7\% to 90.4\%). The as-submitted sensitivity analysis gives 14/18 (77.8\%; 54.8\% to 91.0\%), 1.31 \pp{} higher. Semantic labels, first-pass agreement and the other five language groups are unchanged. Pooled descriptive counts are 50/55 determinate English and 8/58 determinate Hausa answers; English had five and Hausa two uncertain answers, so assigning every uncertain answer to either outcome gives 50--55 of 60 English and 8--10 of 60 Hausa answers. Because the same images recur across checkpoints and languages, we report no independent-response interval for pooled figures.
+
+\textbf{Design limitations of the audit.} The audit is exploratory. It rests on 20 images and two raters who are also the study's authors and who drafted the Hausa variants; there is no third-party adjudication and no independent check of the judgments. The raters' Hausa proficiency and background are not documented here. Blinding to model, scores and references leaves the question and requested answer language visible. One card involved a disclosed AI consultation. Wilson intervals are wide in several groups. The audit supports a descriptive contrast within these 120 answers, not population estimates of model accuracy.
+
+\begin{table*}[!t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Checkpoint & Language & Correct / det. & Semantic CI & Sem.\ uncert. & Compliant / det. & Language CI & Lang.\ indet. & Lang.\ uncert.\\
+\midrule
+Qwen3.5-4B & English & 16/18 & 67.2--96.9 & 2 & 18/18 & 82.4--100.0 & 2 & 0\\
+Qwen3.5-4B & Hausa & 5/19 & 11.8--48.8 & 1 & 13/17 & 52.7--90.4 & 2 & 1\\
+Gemma 4 E2B IT & English & 17/19 & 68.6--97.1 & 1 & 19/19 & 83.2--100.0 & 1 & 0\\
+Gemma 4 E2B IT & Hausa & 3/19 & 5.5--37.6 & 1 & 20/20 & 83.9--100.0 & 0 & 0\\
+InternVL3.5-4B Instruct & English & 17/18 & 74.2--99.0 & 2 & 18/18 & 82.4--100.0 & 2 & 0\\
+InternVL3.5-4B Instruct & Hausa & 0/20 & 0.0--16.1 & 0 & 12/19 & 41.0--80.9 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory two-author audit, 20 planned answers per checkpoint and language. Rates use determinate judgments for each dimension. Intervals are pointwise 95\% Wilson intervals (\%). Uncertain and language-indeterminate counts are shown separately.}
+\label{tab:audit}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.82\textwidth]{figures/semantic-language-audit.pdf}
+\caption{Semantic correctness (left) and requested-language compliance (right) in the exploratory 20-image coauthor audit. Points are rates among determinate judgments. Lines show pointwise 95\% Wilson intervals. Fractions give determinate over planned responses. The primary analysis treats one Qwen Hausa language judgment as uncertain (Section~\ref{sec:audit}).}
+\label{fig:audit}
+\end{figure*}
+
+\subsection{Lexical scores versus semantic judgments}\label{sec:lexsem}
+Table~\ref{tab:metric} and Figure~\ref{fig:metric} compare both kinds of measurement on the same 113 semantically determinate answers. Of the 58 answers judged correct, four matched the reference under either exact-match rule; EM and NEM each missed 54/58 (93.1\%). None of the 55 answers judged incorrect matched exactly. Token F1 was zero on 36/58 (62.1\%) of the correct answers and positive on 9/55 (16.4\%) of the incorrect ones. The counts describe this fixed sample, with several answers per image, and show how often single-reference lexical scores and image-grounded judgments diverged on these items.
+
+\begin{table}[!t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Label & Ans. & EM & NEM & F1\,$>0$ & F1\,$=0$\\
+\midrule
+Correct & 58 & 4 & 4 & 22 & 36\\
+Incorrect & 55 & 0 & 0 & 9 & 46\\
+\bottomrule
+\end{tabular}
+\caption{Lexical outcomes by determinate semantic label (113 answers; seven uncertain answers excluded). F1 is multiset token overlap.}
+\label{tab:metric}
+\end{table}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.77\textwidth]{figures/automatic-vs-semantic.pdf}
+\caption{Semantic correctness and NEM on the same semantically determinate answers; both bars in a group use the same denominator (annotated as numerator/denominator).}
+\label{fig:metric}
+\end{figure*}
+
+\subsection{Post-hoc punctuation sensitivity}\label{sec:posthoc}
+\textbf{This section is post hoc.} The frozen scoring rules and primary results above are unchanged. We rescored the frozen outputs and references symmetrically, removing at most one final ASCII period, question mark or exclamation mark when it immediately follows a word character other than a decimal digit or underscore. The raw rescore preserves everything else; the normalized rescore keeps the approved NFC, lowercasing and whitespace rules. A broader check deleted every Unicode punctuation character, including internal marks, which can join words or alter numbers (Appendix, Table~\ref{tab:unicode}). Both are descriptive sensitivity analyses.
+
+\textbf{Why English exact match changes.} In each language 586 of 602 references end with a period. English answers without a final period, question mark or exclamation mark number 596 (Qwen), 235 (Gemma) and 475 (InternVL); restricted to items whose reference has a final mark, the counts are 580, 222 and 464. Under the frozen rules such an answer cannot match a reference that ends in a period, whatever its content. After the terminal rescore, English NEM hit counts rise by 210, 127 and 198, from 13, 8 and 24 to 223, 135 and 222 of 602 (Table~\ref{tab:posthoc} and Figure~\ref{fig:posthoc}). The effect is far smaller in Hausa: counts rise by 10 for Qwen and are unchanged for Gemma and InternVL. In the frozen outputs, 297 Qwen, 21 Gemma and 19 InternVL Hausa answers lack a final mark, so the presence of a terminal mark alone does little to characterize the remaining Hausa mismatches. Raw EM after stripping stays low for Qwen (3.49\% versus 37.04\% NEM), so the recovery also depends on standard normalization.
+
+\textbf{Effect on the English--Hausa contrast.} Computed from hit counts, the English-minus-Hausa NEM point differences after rescoring are 34.72, 21.93 and 36.88 \pp{} for Qwen, Gemma and InternVL, against 1.50, 0.83 and 3.99 under the frozen rules. These are point differences only. We report no intervals for them, because the approved image-clustered procedure has not been applied to the rescored prediction-level data.
+
+\textbf{Effect on checkpoint ordering.} Table~\ref{tab:order} lists the English-language ordering by rule. Under frozen scoring, InternVL leads on every measure. After stripping, the order of Qwen and Gemma reverses on EM (Qwen last) and on F1 (Gemma last), and Qwen's NEM point estimate exceeds InternVL's by one item (223 versus 222 of 602). The ordering of checkpoints is therefore not stable across the scoring conventions examined, and the frozen ordering should not be taken as a ranking of answer quality.
+
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrr}
+\toprule
+Checkpoint & Language & Primary EM / NEM / F1 & Post-hoc terminal EM / NEM / F1\\
+\midrule
+Qwen3.5-4B & English & 2.16 / 2.16 / 10.39 & 3.49 / 37.04 / 50.09\\
+Qwen3.5-4B & Hausa & 0.66 / 0.66 / 3.93 & 2.33 / 2.33 / 6.37\\
+Gemma 4 E2B IT & English & 1.33 / 1.33 / 12.13 & 22.43 / 22.43 / 38.13\\
+Gemma 4 E2B IT & Hausa & 0.50 / 0.50 / 4.97 & 0.50 / 0.50 / 5.58\\
+InternVL3.5-4B Instruct & English & 3.99 / 3.99 / 15.76 & 32.72 / 36.88 / 51.63\\
+InternVL3.5-4B Instruct & Hausa & 0.00 / 0.00 / 0.42 & 0.00 / 0.00 / 0.55\\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc terminal-punctuation sensitivity on the same 602 requests per checkpoint and language. Each triplet gives EM, NEM (both \%) and mean token F1 (0--100). Primary values are the frozen results.}
+\label{tab:posthoc}
+\end{table*}
+
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lp{6.2cm}p{7.2cm}}
+\toprule
+English measure & Frozen primary ordering & Post-hoc terminal-rule ordering\\
+\midrule
+EM & InternVL (3.99) $>$ Qwen (2.16) $>$ Gemma (1.33) & InternVL (32.72) $>$ Gemma (22.43) $>$ Qwen (3.49)\\
+NEM & InternVL (3.99) $>$ Qwen (2.16) $>$ Gemma (1.33) & Qwen (37.04) $>$ InternVL (36.88) $>$ Gemma (22.43)\\
+Token F1 & InternVL (15.76) $>$ Gemma (12.13) $>$ Qwen (10.39) & InternVL (51.63) $>$ Qwen (50.09) $>$ Gemma (38.13)\\
+\bottomrule
+\end{tabular}
+\caption{English-language ordering of the checkpoints by scoring rule, from Table~\ref{tab:posthoc}. Qwen and InternVL differ by one item on NEM (223 versus 222 of 602) in the post-hoc point estimates. Uncertainty intervals were not calculated for post-hoc scores.}
+\label{tab:order}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.74\textwidth]{figures/posthoc-punctuation-nem.pdf}
+\caption{Frozen primary (open diamonds) and post-hoc terminal-stripped (filled circles) NEM on the same 602 requests per language and checkpoint. Segments connect the two scores and are not uncertainty intervals.}
+\label{fig:posthoc}
+\end{figure*}
+
+\subsection{Post-hoc exact-match outcomes among answers judged correct}\label{sec:outcomes}
+Of the 58 answers judged correct, four were exact matches under the frozen strict rule, and the frozen normalized rule matched the same four. Of the 54 strict misses, 13 became NEM matches after terminal stripping, all in English. The remaining 41 (34 English, seven Hausa) were not matched under the frozen rules, the terminal rule or the Unicode-punctuation rule (Table~\ref{tab:outcomes}). Across all 58 judged-correct answers, token F1 was zero for 36 and positive for 22; the aggregate records do not break token F1 down for the 41 subset. \textbf{We did not classify why these 41 answers failed to match, and we offer no explanation of their causes.} They show only that, in this sample, the rescoring rules we tried leave most judged-correct answers unmatched.
+
+\begin{table}[!t]
+\centering\small
+\begin{tabular}{p{4.3cm}rrr}
+\toprule
+Scoring outcome & Eng. & Hausa & Total\\
+\midrule
+Strict exact match (frozen) & 3 & 1 & 4\\
+Additional NEM match after terminal stripping & 13 & 0 & 13\\
+Unmatched under all rules; causes not classified & 34 & 7 & 41\\
+\bottomrule
+\end{tabular}
+\caption{Exact-match outcomes among the 58 answers judged correct in the 20-image audit. Row 1 is the frozen rule; rows 2--3 show the effect of the post-hoc rules on the remaining answers.}
+\label{tab:outcomes}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+\textbf{The English--Hausa contrast.} Every checkpoint scored higher in English than in Hausa on frozen NEM and F1, and the audit found more answers judged correct in English in every checkpoint's group. Hausa answers were judged correct in only 8 of 58 determinate cases even though they were frequently judged compliant, so on these items the English advantage is not only a matter of exact-match conventions. However, the design changes question, requested answer and reference language together, uses an English instruction in both conditions, and lacks text-only and mismatched-image controls. It therefore cannot separate Hausa comprehension, Hausa generation, visual grounding and translation or reference conventions, and it gives no basis for causal statements about language competence, training data or architecture. The magnitude of the lexical gap is also scoring-dependent: it ranges from 0.83--3.99 \pp{} under the frozen rules to 21.93--36.88 under the post-hoc terminal rule.
+
+\textbf{What the lexical scores capture.} Exact match measures reproduction of one recorded string. Terminal stripping added 210, 127 and 198 normalized English matches for Qwen, Gemma and InternVL, respectively. The same rule produced a smaller change in Hausa. Rescoring does not make the lexical scores track the human judgments: 41 of 58 judged-correct answers remain unmatched under every rule we tried. Token F1 gives partial credit, but overlap can be absent in a correct answer (zero on 36 of 58) and present in an incorrect one (positive on 9 of 55). The comparison supports reporting levels, scoring-rule sensitivity and a semantic check alongside single-reference lexical scores, within the limits of a 20-image, two-author audit.
+
+InternVL returned the extracted string \texttt{Kuma.} on 109 of 602 Hausa baseline requests (18.1\%) across 79 images; the pattern is present in the raw continuations. None of these answers received exact-match credit or positive token F1. We did not establish the cause, and these answers were not exhaustively reviewed by the raters.
+
+\textbf{The variant comparison.} Each family has at most one original exact match, original token F1 is near zero, and 18 groups permit no interval. The comparison is uninformative about robustness (Section~\ref{sec:variants}), and the model answers to variants received no human evaluation.
+
+\section{Limitations}\label{sec:limits}
+\textbf{Data.} HaVQA contains translations of English-source questions with one reference per language and does not represent the full range of Hausa dialects, registers or originally formulated Hausa questions. We checked exact image identity only; near-duplicates, other prior exposure and pretraining exposure to Visual Genome remain open. \textbf{Design.} The English--Hausa contrast applies to three small checkpoints under fixed decoding with one English prompt, a brevity instruction and a 48-token cap; it lacks the controls and the cross-language conditions that would separate comprehension, generation and grounding. FP16 execution of BF16-stored checkpoints was not examined as a source of output differences. \textbf{Statistics.} Frozen hit counts are small (0--24 of 602), with few discordant pairs; intervals are pointwise, the plan specifies no tests, and post-hoc scores carry no intervals. \textbf{Audit.} Twenty images; two author-raters who also drafted the variants; no independent adjudication; rater proficiency not documented; one disclosed AI consultation; pooled counts reuse images across checkpoints and languages. \textbf{Post-hoc analyses.} The punctuation rescoring was designed after seeing the frozen results; it measures sensitivity to comparison rules and does not replace the primary results. The causes of the 41 unmatched answers were not classified. \textbf{Variants.} Eighteen items per family; floor-limited; AI-assisted drafting; undocumented exclusion reasons. \textbf{Generation cap.} All six truncated responses yielded a usable answer and were scored as returned; the effect of the cap was not separately estimated. \textbf{Availability.} Item-level data cannot be released (Section~\ref{sec:ethics}); only aggregates are shareable at present.
+
+\section{Ethical Considerations and AI-Assistance Disclosure}\label{sec:ethics}
+The two study authors drafted and cross-validated the Hausa variants and served as the only raters in the answer audit. Generative AI helped propose variant wording. Every retained variant received a separate review by the other author for meaning preservation, naturalness, visual answerability and reference-answer preservation. AI-assisted, unblinded development observations informed rubric preparation and were kept outside the two-author audit. Generative AI also supported software development and preparation of this draft.
+
+The authors submitted their first-pass answer judgments separately while model identities, automatic scores and the other author's labels were hidden. For one card, \AuthA{} reported making initial choices before consulting ChatGPT. The tool suggested a different requested-language label and an explanatory note. His submitted label matched the suggestion, and he could not determine its influence on his final label or note. \AuthB{} reported completing his first pass without AI assistance. Both authors separately approved the exact consensus export and authorized unblinding after agreeing on the analysis treatment. They retained the original records and the semantic judgment. The primary audit treats the affected language decision as uncertain, and the sensitivity analysis retains the submitted compliant label.
+
+\textbf{Editorial assistance for this manuscript version.} Claude (Anthropic) was used in December 2026 to restructure and edit the prose, typeset the manuscript, check arithmetic against the frozen aggregate files, inspect the figures, and verify bibliographic details through web search. It did not run experiments, did not access prediction-level data or private review records, and did not alter any frozen result or approved figure. The authors are responsible for all content.
+
+The dataset paper describes a CC BY-NC-SA 4.0 license, and the pinned Hugging Face card lists CC BY-SA 4.0 \citep{parida2023havqa,huggingfacehavqa}. The applicable terms for publishing original questions, reference answers and derived variants remain unresolved, and we have not independently established reproduction rights for the underlying Visual Genome images. We report aggregate findings and keep source material and item-level records in the private research archive.
+
+\section{Conclusion}\label{sec:conclusion}
+On 602 paired HaVQA items, all three checkpoints scored higher in English than in Hausa on the frozen lexical measures. Baseline normalized exact match was below 4\% in every checkpoint--language cell; the audit found more English than Hausa answers judged correct. The English--Hausa lexical gap, and the ordering of checkpoints on several measures, depend strongly on a punctuation convention, and 41 of 58 answers judged correct remain unmatched under every rule examined, for causes we did not classify. The variant comparison is floor-limited and uninformative. We document that the HaVQA validation and test splits share images while train and test do not. These results support reporting lexical and semantic outcomes together, with levels, denominators and scoring-rule sensitivity visible.
+
+\FloatBarrier
+{\small\setlength{\bibsep}{3pt plus .5pt minus .5pt}\bibliographystyle{plainnat}\bibliography{references}}
+
+\clearpage
+\appendix
+\twocolumn[
+\begin{@twocolumnfalse}
+\section{Additional Results and Reproducibility}\label{app:extra}
+Table~\ref{tab:detail} splits the lexical scores by checkpoint, language and determinate semantic label.
+\par\medskip\begingroup
+\captionsetup{hypcap=false}
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llllrrrrr}
+\toprule
+Checkpoint & Language & Label & Ans. & EM & NEM & F1\,$>0$ & F1\,$=0$ & Mean F1\\
+\midrule
+Qwen3.5-4B & English & Correct & 16 & 1 & 1 & 4 & 12 & 14.38\\
+Qwen3.5-4B & English & Incorrect & 2 & 0 & 0 & 1 & 1 & 33.33\\
+Qwen3.5-4B & Hausa & Correct & 5 & 1 & 1 & 2 & 3 & 30.00\\
+Qwen3.5-4B & Hausa & Incorrect & 14 & 0 & 0 & 2 & 12 & 4.16\\
+Gemma 4 E2B IT & English & Correct & 17 & 1 & 1 & 9 & 8 & 20.68\\
+Gemma 4 E2B IT & English & Incorrect & 2 & 0 & 0 & 1 & 1 & 5.88\\
+Gemma 4 E2B IT & Hausa & Correct & 3 & 0 & 0 & 1 & 2 & 22.22\\
+Gemma 4 E2B IT & Hausa & Incorrect & 16 & 0 & 0 & 4 & 12 & 3.87\\
+InternVL3.5-4B Instruct & English & Correct & 17 & 1 & 1 & 6 & 11 & 18.63\\
+InternVL3.5-4B Instruct & English & Incorrect & 1 & 0 & 0 & 0 & 1 & 0.00\\
+InternVL3.5-4B Instruct & Hausa & Correct & 0 & 0 & 0 & 0 & 0 & ---\\
+InternVL3.5-4B Instruct & Hausa & Incorrect & 20 & 0 & 0 & 1 & 19 & 1.67\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Lexical outcomes by checkpoint, language and determinate semantic label. Mean token F1 is on a 0--100 scale, shown to two decimals (frozen values rounded for display). The InternVL Hausa correct stratum is empty.}
+\label{tab:detail}
+\endgroup
+\vspace{0.8em}
+\end{@twocolumnfalse}
+]
+
+\noindent\begin{minipage}{\columnwidth}
+\captionsetup{hypcap=false}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Checkpoint & Lang. & EM & NEM & F1\\
+\midrule
+Qwen3.5-4B & English & 3.49 & 37.04 & 50.18\\
+Qwen3.5-4B & Hausa & 2.33 & 2.33 & 6.44\\
+Gemma 4 E2B IT & English & 22.59 & 22.59 & 38.37\\
+Gemma 4 E2B IT & Hausa & 0.50 & 0.50 & 5.64\\
+InternVL3.5-4B & English & 32.72 & 36.88 & 51.63\\
+InternVL3.5-4B & Hausa & 0.00 & 0.00 & 0.60\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Post-hoc deletion of all Unicode punctuation on the same 602 baseline requests per checkpoint and language (EM and NEM in \%, F1 on 0--100). Internal punctuation can carry meaning, so this is a scoring-sensitivity check only.}
+\label{tab:unicode}
+\end{minipage}
+
+\medskip
+
+\textbf{Reproducibility.} The study followed an approved execution plan and production attempt (internal identifiers \texttt{reduced-v1}, \texttt{reduced-01}). The approved cohort manifest, checkpoint revisions, model journals and final reviewer dispositions are bound to the analysis by SHA-256 digests. Production journals are sealed and contain extracted answers, raw continuations, run metadata and termination reasons. Private artifacts remain in the research archive pending a release decision. The public HaVQA release revision is given in Section~\ref{sec:data}.
+
+\newpage
+\noindent\begin{minipage}{\columnwidth}
+\captionsetup{hypcap=false}
+\centering\includegraphics[width=\columnwidth]{figures/english_hausa_percent.pdf}
+\captionof{figure}{Operational normalized exact match by language on the 602 matched bilingual requests per checkpoint. The vertical axis shows percentages. Exact counts and paired intervals are in Table~\ref{tab:baseline}.}
+\label{fig:rates}
+\end{minipage}
+
+\medskip
+
+Figure~\ref{fig:rates} provides an appendix view of the baseline point estimates.
+
+\end{document}

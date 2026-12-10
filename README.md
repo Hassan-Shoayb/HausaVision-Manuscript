@@ -6,6 +6,12 @@ Shaibu Hassan and Jibrin Abdullahi Dallatu
 
 This private manuscript repository contains the approved HausaVision v3 paper and the aggregate evidence for the reduced-v1 study. The bilingual baseline pairs English and Hausa conditions on 602 questions across 253 images for Qwen3.5-4B, Gemma 4 E2B IT, and InternVL3.5-4B Instruct. The paper separately reports exploratory Hausa variant comparisons, a 20-image coauthor audit, and post-hoc punctuation sensitivity.
 
+## Final author-approved version
+
+[Final PDF](final-publication/manuscript.pdf) · [Complete LaTeX package](final-publication/) · [Verification report](final-publication/VERIFICATION_REPORT.md) · [Final checksums](final-publication/SHA256SUMS)
+
+The final package preserves the approved v5 findings and design. Its verification report links to the archived v5 checksum manifest. The original publication snapshot remains below.
+
 ## Read the paper
 
 - [Manuscript PDF](manuscript/manuscript.pdf) · [Markdown](manuscript/manuscript.md) · [LaTeX](manuscript/manuscript.tex) · [Abstract](manuscript/abstract.txt)

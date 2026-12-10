@@ -1,6 +1,6 @@
 # Publication file inventory
 
-87 files. Paths are relative to the repository root.
+99 files. Paths are relative to the repository root.
 
 - [.gitignore](../.gitignore)
 - [CITATION.cff](../CITATION.cff)
@@ -38,6 +38,17 @@
 - [figures/semantic-language-audit.pdf](../figures/semantic-language-audit.pdf)
 - [figures/semantic-language-audit.png](../figures/semantic-language-audit.png)
 - [figures/semantic-language-audit.svg](../figures/semantic-language-audit.svg)
+- [final-publication/SHA256SUMS](../final-publication/SHA256SUMS)
+- [final-publication/VERIFICATION_REPORT.md](../final-publication/VERIFICATION_REPORT.md)
+- [final-publication/figures/automatic-vs-semantic.pdf](../final-publication/figures/automatic-vs-semantic.pdf)
+- [final-publication/figures/confidence_intervals.pdf](../final-publication/figures/confidence_intervals.pdf)
+- [final-publication/figures/english_hausa_percent.pdf](../final-publication/figures/english_hausa_percent.pdf)
+- [final-publication/figures/paired-robustness-f1.pdf](../final-publication/figures/paired-robustness-f1.pdf)
+- [final-publication/figures/posthoc-punctuation-nem.pdf](../final-publication/figures/posthoc-punctuation-nem.pdf)
+- [final-publication/figures/semantic-language-audit.pdf](../final-publication/figures/semantic-language-audit.pdf)
+- [final-publication/manuscript.pdf](../final-publication/manuscript.pdf)
+- [final-publication/manuscript.tex](../final-publication/manuscript.tex)
+- [final-publication/references.bib](../final-publication/references.bib)
 - [manuscript/abstract.txt](../manuscript/abstract.txt)
 - [manuscript/acl.sty](../manuscript/acl.sty)
 - [manuscript/acl_natbib.bst](../manuscript/acl_natbib.bst)
@@ -46,6 +57,7 @@
 - [manuscript/manuscript.tex](../manuscript/manuscript.tex)
 - [manuscript/references.bib](../manuscript/references.bib)
 - [manuscript/submission-metadata.json](../manuscript/submission-metadata.json)
+- [manuscript-draft-v5/SHA256SUMS](../manuscript-draft-v5/SHA256SUMS)
 - [methodology/APPROVED_PROTOCOL.md](../methodology/APPROVED_PROTOCOL.md)
 - [methodology/DATASET_VERIFICATION.md](../methodology/DATASET_VERIFICATION.md)
 - [methodology/METHODS_AND_LIMITATIONS.md](../methodology/METHODS_AND_LIMITATIONS.md)
