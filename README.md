@@ -4,6 +4,10 @@
 
 [**Read the final preprint (PDF)**](final-publication/manuscript.pdf) · [LaTeX source and figure assets](final-publication/) · [Verified results](results/RESULTS_BRIEF.md) · [Reproduce the analysis](reproducibility/README.md)
 
+[**Research code and implementation**](https://github.com/Hassan-Shoayb/HausaVision)
+
+This is the official publication repository for the HausaVision preprint and its public research artifacts. The linked research repository hosts the implementation, experimental and evaluation code, and supporting development materials.
+
 **Authors**
 
 | Author | Affiliation | ORCID and contact |
